@@ -491,23 +491,25 @@ export default function HistorySection({ currentUser }) {
   const [endDate, setEndDate] = useState('');
   const [toast, setToast] = useState({ open: false, message: '', severity: 'success' });
 
-  const isAdmin = currentUser.role === 'admin';
+  const isAdmin = currentUser?.role === 'admin';
 
   const loadRecordsData = async (start = startDate, end = endDate) => {
     setLoading(true);
     try {
       const data = await getRecords(
-        isAdmin ? null : currentUser.username,
+        isAdmin ? null : currentUser?.username,
         start || null,
         end || null
       );
-      setRecords(data);
+      setRecords(data || []);
     } catch (err) {
       setToast({ open: true, message: err.message || 'Error al cargar registros', severity: 'error' });
     } finally {
       setLoading(false);
     }
   };
+
+  const loadHistory = loadRecordsData;
 
   useEffect(() => {
     loadRecordsData();
@@ -552,7 +554,7 @@ export default function HistorySection({ currentUser }) {
               <Typography variant="body2" sx={{ color: '#94a3b8' }}>
                 {isAdmin
                   ? 'Visualización general de planillas cargadas con filtros por rango de fecha y reportes NetUno'
-                  : `Planillas cargadas por el técnico: ${currentUser.name}`}
+                  : `Planillas cargadas por el técnico: ${currentUser?.name || currentUser?.username || 'Técnico'}`}
               </Typography>
             </Box>
           </Box>
@@ -578,7 +580,7 @@ export default function HistorySection({ currentUser }) {
                     '&:hover': { backgroundColor: '#0369a1' },
                   }}
                   startIcon={<AssessmentIcon />}
-                  onClick={() => downloadNetunoRelacionExcel(startDate || null, endDate || null, isAdmin ? null : currentUser.username)}
+                  onClick={() => downloadNetunoRelacionExcel(startDate || null, endDate || null, isAdmin ? null : currentUser?.username)}
                   disabled={records.length === 0}
                 >
                   Relación NetUno (Excel)
@@ -593,7 +595,7 @@ export default function HistorySection({ currentUser }) {
                   variant="outlined"
                   color="success"
                   startIcon={<FileDownloadIcon />}
-                  onClick={() => downloadRecordsExcel(isAdmin ? null : currentUser.username, null, startDate || null, endDate || null)}
+                  onClick={() => downloadRecordsExcel(isAdmin ? null : currentUser?.username, null, startDate || null, endDate || null)}
                   disabled={records.length === 0}
                   sx={{ fontWeight: 700, textTransform: 'none' }}
                 >

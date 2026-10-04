@@ -569,7 +569,7 @@ export default function FormSection({ currentUser, onSaveRecord }) {
         client_name: clientName.trim(),
         activities: activities,
         observations: observations.trim(),
-        created_by: currentUser.username,
+        created_by: currentUser?.username || 'tecnico',
         send_email: false,
         gps_lat: gpsLocation ? gpsLocation.lat : null,
         gps_lng: gpsLocation ? gpsLocation.lng : null,
@@ -844,7 +844,7 @@ export default function FormSection({ currentUser, onSaveRecord }) {
                           label="Tipo de Fibra Óptica"
                           onChange={(e) => handleDetailChange(row.id, e.target.value)}
                         >
-                          {row.selectOptions.map((opt) => (
+                          {(row.selectOptions || []).map((opt) => (
                             <MenuItem key={opt} value={opt}>
                               {opt}
                             </MenuItem>

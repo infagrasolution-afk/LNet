@@ -9,6 +9,7 @@ import FormSection from './components/FormSection';
 import HistorySection from './components/HistorySection';
 import InventorySection from './components/InventorySection';
 import AdminPanel from './components/AdminPanel';
+import ErrorBoundary from './components/ErrorBoundary';
 
 import { loginUser, saveRecord, getCurrentUserProfile, getStoredUser, clearSession } from './services/api';
 
@@ -127,17 +128,19 @@ export default function App() {
             />
 
             <Box sx={{ flexGrow: 1, pb: 4 }}>
-              {activeTab === 'dashboard' && (
-                <DashboardOverview currentUser={currentUser} onNavigate={setActiveTab} />
-              )}
-              {activeTab === 'form' && (
-                <FormSection currentUser={currentUser} onSaveRecord={saveRecord} />
-              )}
-              {activeTab === 'history' && <HistorySection currentUser={currentUser} />}
-              {activeTab === 'inventory' && (
-                <InventorySection currentUser={currentUser} />
-              )}
-              {activeTab === 'admin' && currentUser.role === 'admin' && <AdminPanel />}
+              <ErrorBoundary>
+                {activeTab === 'dashboard' && (
+                  <DashboardOverview currentUser={currentUser} onNavigate={setActiveTab} />
+                )}
+                {activeTab === 'form' && (
+                  <FormSection currentUser={currentUser} onSaveRecord={saveRecord} />
+                )}
+                {activeTab === 'history' && <HistorySection currentUser={currentUser} />}
+                {activeTab === 'inventory' && (
+                  <InventorySection currentUser={currentUser} />
+                )}
+                {activeTab === 'admin' && currentUser.role === 'admin' && <AdminPanel />}
+              </ErrorBoundary>
             </Box>
           </>
         )}
