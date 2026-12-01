@@ -55,7 +55,9 @@ import {
   getAttachmentUrl,
 } from '../services/api';
 
-function RecordRow({ record, isAdmin, onRecordDeleted }) {
+const PRIVILEGED_USERS = ['linfante', 'lbetancourt'];
+
+function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
   const [open, setOpen] = useState(false);
   const [previewPhoto, setPreviewPhoto] = useState(null);
   const executedItems = record.activities ? record.activities.filter((a) => a.checked) : [];
@@ -84,24 +86,26 @@ function RecordRow({ record, isAdmin, onRecordDeleted }) {
         <TableCell>{record.created_at}</TableCell>
         <TableCell align="center">
           <Box sx={{ display: 'flex', gap: 1, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Tooltip title="Presupuesto Individual NetUno (.xlsx con plantilla oficial, fórmulas y materiales)">
-              <Button
-                variant="contained"
-                size="small"
-                sx={{
-                  backgroundColor: '#0284c7',
-                  color: '#ffffff',
-                  fontWeight: 700,
-                  fontSize: '0.75rem',
-                  textTransform: 'none',
-                  '&:hover': { backgroundColor: '#0369a1' },
-                }}
-                startIcon={<ReceiptLongIcon />}
-                onClick={() => downloadNetunoIndividualExcel(record.id)}
-              >
-                NetUno
-              </Button>
-            </Tooltip>
+            {canViewFinancials && (
+              <Tooltip title="Presupuesto Individual NetUno (.xlsx con plantilla oficial, fórmulas y materiales)">
+                <Button
+                  variant="contained"
+                  size="small"
+                  sx={{
+                    backgroundColor: '#0284c7',
+                    color: '#ffffff',
+                    fontWeight: 700,
+                    fontSize: '0.75rem',
+                    textTransform: 'none',
+                    '&:hover': { backgroundColor: '#0369a1' },
+                  }}
+                  startIcon={<ReceiptLongIcon />}
+                  onClick={() => downloadNetunoIndividualExcel(record.id)}
+                >
+                  NetUno
+                </Button>
+              </Tooltip>
+            )}
 
             <Tooltip title="Descargar planilla completa en formato Excel estándar">
               <Button
@@ -164,42 +168,44 @@ function RecordRow({ record, isAdmin, onRecordDeleted }) {
         <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={6}>
           <Collapse in={open} timeout="auto" unmountOnExit>
             <Box sx={{ margin: 2, p: 2.5, backgroundColor: 'rgba(15, 23, 42, 0.65)', borderRadius: 3, border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-              {/* Quick NetUno Individual Export banner */}
-              <Box
-                sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  p: 1.5,
-                  mb: 2.5,
-                  borderRadius: 2,
-                  backgroundColor: 'rgba(2, 132, 199, 0.1)',
-                  border: '1px solid rgba(2, 132, 199, 0.25)',
-                  flexWrap: 'wrap',
-                  gap: 1.5,
-                }}
-              >
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                  <ReceiptLongIcon sx={{ color: '#38bdf8' }} />
-                  <Typography variant="body2" sx={{ color: '#e0f2fe', fontWeight: 600 }}>
-                    Presupuesto Individual NetUno para Solicitud #{record.solicitud_num}
-                  </Typography>
-                </Box>
-                <Button
-                  variant="contained"
-                  size="small"
+              {/* Quick NetUno Individual Export banner (Solo linfante y lbetancourt) */}
+              {canViewFinancials && (
+                <Box
                   sx={{
-                    backgroundColor: '#0284c7',
-                    fontWeight: 700,
-                    textTransform: 'none',
-                    '&:hover': { backgroundColor: '#0369a1' },
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    p: 1.5,
+                    mb: 2.5,
+                    borderRadius: 2,
+                    backgroundColor: 'rgba(2, 132, 199, 0.1)',
+                    border: '1px solid rgba(2, 132, 199, 0.25)',
+                    flexWrap: 'wrap',
+                    gap: 1.5,
                   }}
-                  startIcon={<FileDownloadIcon />}
-                  onClick={() => downloadNetunoIndividualExcel(record.id)}
                 >
-                  Descargar Presupuesto (.xlsx)
-                </Button>
-              </Box>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                    <ReceiptLongIcon sx={{ color: '#38bdf8' }} />
+                    <Typography variant="body2" sx={{ color: '#e0f2fe', fontWeight: 600 }}>
+                      Presupuesto Individual NetUno para Solicitud #{record.solicitud_num}
+                    </Typography>
+                  </Box>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    sx={{
+                      backgroundColor: '#0284c7',
+                      fontWeight: 700,
+                      textTransform: 'none',
+                      '&:hover': { backgroundColor: '#0369a1' },
+                    }}
+                    startIcon={<FileDownloadIcon />}
+                    onClick={() => downloadNetunoIndividualExcel(record.id)}
+                  >
+                    Descargar Presupuesto (.xlsx)
+                  </Button>
+                </Box>
+              )}
               {/* GPS & Signature Indicators */}
               <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', mb: 2 }}>
                 {record.gps_lat && record.gps_lng && (
@@ -492,12 +498,13 @@ export default function HistorySection({ currentUser }) {
   const [toast, setToast] = useState({ open: false, message: '', severity: 'success' });
 
   const isAdmin = currentUser?.role === 'admin';
+  const canViewFinancials = PRIVILEGED_USERS.includes((currentUser?.username || '').toLowerCase());
 
   const loadRecordsData = async (start = startDate, end = endDate) => {
     setLoading(true);
     try {
       const data = await getRecords(
-        isAdmin ? null : currentUser?.username,
+        canViewFinancials ? null : currentUser?.username,
         start || null,
         end || null
       );
@@ -561,45 +568,53 @@ export default function HistorySection({ currentUser }) {
 
           {/* Export Action Buttons */}
           <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
-            {/* Relación NetUno Button */}
+            {/* Relación NetUno Button (Solo linfante y lbetancourt) */}
+            {canViewFinancials && (
+              <Tooltip
+                title={
+                  startDate && endDate
+                    ? `Generar sábana consolidada NetUno del ${startDate} al ${endDate} con fórmulas oficiales de IVA 16%, ISLR 2% y Ret. IVA 75%`
+                    : 'Generar sábana consolidada NetUno con todas las planillas cargadas (o aplique filtros de fecha para un período específico)'
+                }
+              >
+                <span>
+                  <Button
+                    variant="contained"
+                    sx={{
+                      backgroundColor: '#0284c7',
+                      color: '#ffffff',
+                      fontWeight: 700,
+                      textTransform: 'none',
+                      '&:hover': { backgroundColor: '#0369a1' },
+                    }}
+                    startIcon={<AssessmentIcon />}
+                    onClick={() => downloadNetunoRelacionExcel(startDate || null, endDate || null, null)}
+                    disabled={records.length === 0}
+                  >
+                    Relación NetUno (Excel)
+                  </Button>
+                </span>
+              </Tooltip>
+            )}
+
+            {/* General Excel Export (Sin montos - disponible para técnicos con sus propios servicios) */}
             <Tooltip
               title={
-                startDate && endDate
-                  ? `Generar sábana consolidada NetUno del ${startDate} al ${endDate} con fórmulas oficiales de IVA 16%, ISLR 2% y Ret. IVA 75%`
-                  : 'Generar sábana consolidada NetUno con todas las planillas cargadas (o aplique filtros de fecha para un período específico)'
+                canViewFinancials
+                  ? 'Exportar listado completo de planillas y actividades a Excel'
+                  : 'Descargar Excel con el control de tus servicios realizados (sin montos)'
               }
             >
-              <span>
-                <Button
-                  variant="contained"
-                  sx={{
-                    backgroundColor: '#0284c7',
-                    color: '#ffffff',
-                    fontWeight: 700,
-                    textTransform: 'none',
-                    '&:hover': { backgroundColor: '#0369a1' },
-                  }}
-                  startIcon={<AssessmentIcon />}
-                  onClick={() => downloadNetunoRelacionExcel(startDate || null, endDate || null, isAdmin ? null : currentUser?.username)}
-                  disabled={records.length === 0}
-                >
-                  Relación NetUno (Excel)
-                </Button>
-              </span>
-            </Tooltip>
-
-            {/* General Excel Export */}
-            <Tooltip title="Exportar listado completo de planillas y actividades a Excel">
               <span>
                 <Button
                   variant="outlined"
                   color="success"
                   startIcon={<FileDownloadIcon />}
-                  onClick={() => downloadRecordsExcel(isAdmin ? null : currentUser?.username, null, startDate || null, endDate || null)}
+                  onClick={() => downloadRecordsExcel(canViewFinancials ? null : currentUser?.username, null, startDate || null, endDate || null)}
                   disabled={records.length === 0}
                   sx={{ fontWeight: 700, textTransform: 'none' }}
                 >
-                  Reporte General (Excel)
+                  {canViewFinancials ? 'Reporte General (Excel)' : 'Mis Servicios (Excel)'}
                 </Button>
               </span>
             </Tooltip>
@@ -736,7 +751,13 @@ export default function HistorySection({ currentUser }) {
               </TableHead>
               <TableBody>
                 {filteredRecords.map((rec) => (
-                  <RecordRow key={rec.id} record={rec} isAdmin={isAdmin} onRecordDeleted={loadHistory} />
+                  <RecordRow
+                    key={rec.id}
+                    record={rec}
+                    isAdmin={isAdmin}
+                    canViewFinancials={canViewFinancials}
+                    onRecordDeleted={loadHistory}
+                  />
                 ))}
               </TableBody>
             </Table>

@@ -237,7 +237,7 @@ def create_user(req: UserCreateRequest, _admin: dict = Depends(auth.require_admi
         "password": hashed_password,
         "role": req.role,
         "status": "activo",
-        "created_at": datetime.now().isoformat()
+        "created_at": database.now_ve().isoformat()
     }
     
     store.create_user_direct(new_user)
@@ -353,7 +353,7 @@ def test_email(req: TestEmailRequest, _admin: dict = Depends(auth.require_admin)
         "solicitud_num": "999999",
         "client_name": "PRUEBA DE CONEXIÓN GMAIL",
         "created_by": "Sistema Admin",
-        "created_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "created_at": database.now_ve().strftime("%Y-%m-%d %H:%M:%S"),
         "activities": [
             {"description": "Prueba de conexión con Gmail SMTP", "checked": True, "unid_mts": "1 OK"}
         ],
@@ -518,7 +518,7 @@ def download_full_system_backup():
     """Genera y descarga un respaldo completo JSON de toda la base de datos (planillas, usuarios, inventario)."""
     payload = store.create_full_backup_payload()
     content_bytes = json.dumps(payload, indent=2, ensure_ascii=False).encode("utf-8")
-    filename = f"LNet_Backup_Completo_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+    filename = f"LNet_Backup_Completo_{database.now_ve().strftime('%Y%m%d_%H%M%S')}.json"
     return Response(
         content=content_bytes,
         media_type="application/json",
@@ -531,7 +531,7 @@ def download_sqlite_database():
     db_path = getattr(database, "DB_FILE", "")
     if not os.path.exists(db_path):
         raise HTTPException(status_code=404, detail="Archivo de base de datos no encontrado.")
-    filename = f"lnet_{datetime.now().strftime('%Y%m%d_%H%M%S')}.db"
+    filename = f"lnet_{database.now_ve().strftime('%Y%m%d_%H%M%S')}.db"
     return FileResponse(
         path=db_path,
         media_type="application/x-sqlite3",
@@ -551,18 +551,34 @@ def restore_system_backup(payload: Dict[str, Any] = Body(...)):
 # RECORDS / PLANILLAS ENDPOINTS
 # ==========================================
 
+FINANCIAL_ALLOWED_USERS = {"linfante", "lbetancourt"}
+
+def _is_privileged_viewer(user: dict) -> bool:
+    return (user.get("username") or "").strip().lower() in FINANCIAL_ALLOWED_USERS
+
 @app.get("/api/records")
 def get_records(
     username: Optional[str] = None,
     start_date: Optional[str] = None,
-    end_date: Optional[str] = None
+    end_date: Optional[str] = None,
+    current_user: Optional[dict] = Depends(auth.get_current_user_optional)
 ):
-    """Retorna las planillas registradas, opcionalmente filtradas por técnico y rango de fechas."""
+    """Retorna las planillas registradas. Los técnicos solo pueden ver sus propios registros."""
+    if current_user and not _is_privileged_viewer(current_user):
+        username = current_user.get("username")
     return store.load_records(username=username, start_date=start_date, end_date=end_date)
 
 @app.get("/api/records/{record_id}/export/netuno-individual")
-def export_netuno_individual_excel(record_id: str):
-    """Genera y descarga el formato individual de presupuesto NetUno para un ticket específico."""
+def export_netuno_individual_excel(
+    record_id: str,
+    current_user: dict = Depends(auth.get_current_user)
+):
+    """Genera y descarga el formato individual de presupuesto NetUno (con montos). Solo linfante y lbetancourt."""
+    if not _is_privileged_viewer(current_user):
+        raise HTTPException(
+            status_code=403,
+            detail="Acceso denegado. Solo linfante y lbetancourt pueden descargar presupuestos con montos."
+        )
     records = store.load_records()
     record = next((r for r in records if r["id"] == record_id or str(r.get("solicitud_num")) == str(record_id)), None)
     if not record:
@@ -570,7 +586,7 @@ def export_netuno_individual_excel(record_id: str):
 
     excel_output = reports.generate_netuno_individual_excel(record)
     solicitud = record.get("solicitud_num", record_id)
-    filename = f"Presupuesto_NetUno_Ticket_{solicitud}_{datetime.now().strftime('%Y%m%d')}.xlsx"
+    filename = f"Presupuesto_NetUno_Ticket_{solicitud}_{database.now_ve().strftime('%Y%m%d')}.xlsx"
     return Response(
         content=excel_output.getvalue(),
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -581,13 +597,19 @@ def export_netuno_individual_excel(record_id: str):
 def export_netuno_relacion_excel(
     username: Optional[str] = None,
     start_date: Optional[str] = None,
-    end_date: Optional[str] = None
+    end_date: Optional[str] = None,
+    current_user: dict = Depends(auth.get_current_user)
 ):
-    """Genera y descarga la sábana consolidada 'Relación de Presupuestos' de NetUno."""
+    """Genera y descarga la sábana consolidada 'Relación de Presupuestos' NetUno (con montos). Solo linfante y lbetancourt."""
+    if not _is_privileged_viewer(current_user):
+        raise HTTPException(
+            status_code=403,
+            detail="Acceso denegado. Solo linfante y lbetancourt pueden descargar la Relación NetUno con montos."
+        )
     records = store.load_records(username=username, start_date=start_date, end_date=end_date)
     excel_output = reports.generate_netuno_relacion_excel(records, start_date=start_date, end_date=end_date)
     
-    date_suffix = f"_{start_date}_a_{end_date}" if start_date and end_date else f"_{datetime.now().strftime('%Y%m%d')}"
+    date_suffix = f"_{start_date}_a_{end_date}" if start_date and end_date else f"_{database.now_ve().strftime('%Y%m%d')}"
     filename = f"Relacion_Presupuestos_NetUno{date_suffix}.xlsx"
     return Response(
         content=excel_output.getvalue(),
@@ -604,8 +626,12 @@ def export_records_excel(
     username: Optional[str] = None,
     record_id: Optional[str] = None,
     start_date: Optional[str] = None,
-    end_date: Optional[str] = None
+    end_date: Optional[str] = None,
+    current_user: dict = Depends(auth.get_current_user)
 ):
+    # Los técnicos solo pueden exportar sus propios servicios (sin montos)
+    if not _is_privileged_viewer(current_user):
+        username = current_user.get("username")
     records = store.load_records(username=username, start_date=start_date, end_date=end_date)
     if record_id:
         records = [r for r in records if r.get("id") == record_id or str(r.get("solicitud_num")) == str(record_id)]
@@ -715,7 +741,7 @@ def export_records_excel(
     else:
         date_suffix = ""
 
-    filename = f"reporte_lnet{user_suffix}{date_suffix}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
+    filename = f"reporte_lnet{user_suffix}{date_suffix}_{database.now_ve().strftime('%Y%m%d_%H%M%S')}.xlsx"
     return Response(
         content=output.getvalue(),
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -841,7 +867,7 @@ def get_record_pdf(record_id: str):
         ''' if record.get('attachments') else ''}
 
         <div class="footer">
-            Documento de control generado por el Sistema LNet — {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+            Documento de control generado por el Sistema LNet — {database.now_ve().strftime('%Y-%m-%d %H:%M:%S')}
         </div>
         <script>
             window.onload = function() {{
@@ -918,7 +944,7 @@ async def create_record(request: Request):
         )
 
     record_id = str(uuid.uuid4())[:8].upper()
-    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    now_str = database.now_ve().strftime("%Y-%m-%d %H:%M:%S")
 
 
     # Save uploaded files if any
@@ -1107,7 +1133,7 @@ def resend_record_email(record_id: str, payload: dict = Body(...)):
             subject=subject,
             record_data=record
         )
-        record["email_status"] = f"Enviado a {recipient} ({datetime.now().strftime('%H:%M:%S')})"
+        record["email_status"] = f"Enviado a {recipient} ({database.now_ve().strftime('%H:%M:%S')})"
         store.save_records(records)
         return {"message": f"Correo reenviado exitosamente a {recipient}"}
     except Exception as e:

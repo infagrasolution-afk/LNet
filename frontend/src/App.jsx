@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ThemeProvider, CssBaseline, Box } from '@mui/material';
+import { ThemeProvider, CssBaseline, Box, Alert, Button } from '@mui/material';
 import theme from './theme';
 
 import Login from './components/Login';
@@ -11,7 +11,15 @@ import InventorySection from './components/InventorySection';
 import AdminPanel from './components/AdminPanel';
 import ErrorBoundary from './components/ErrorBoundary';
 
-import { loginUser, saveRecord, getCurrentUserProfile, getStoredUser, clearSession } from './services/api';
+import {
+  loginUser,
+  saveRecord,
+  getCurrentUserProfile,
+  getStoredUser,
+  clearSession,
+  getOfflineQueue,
+  syncPendingOfflineRecords,
+} from './services/api';
 
 // 15 minutes of inactivity limit in milliseconds
 const INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000;
@@ -21,7 +29,52 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard' | 'form' | 'history' | 'inventory' | 'admin'
   const [sessionMessage, setSessionMessage] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
+  const [offlineQueue, setOfflineQueue] = useState(() => getOfflineQueue());
+  const [syncingOffline, setSyncingOffline] = useState(false);
+  const [offlineSyncNotice, setOfflineSyncNotice] = useState(null);
   const inactivityTimerRef = useRef(null);
+
+  // Sincronización automática y visibilidad de planillas pendientes en cola offline
+  useEffect(() => {
+    const refreshQueue = () => setOfflineQueue(getOfflineQueue());
+    window.addEventListener('lnet-offline-queue-updated', refreshQueue);
+    window.addEventListener('storage', refreshQueue);
+    return () => {
+      window.removeEventListener('lnet-offline-queue-updated', refreshQueue);
+      window.removeEventListener('storage', refreshQueue);
+    };
+  }, []);
+
+  const handleSyncOfflineNow = async () => {
+    if (syncingOffline) return;
+    setSyncingOffline(true);
+    setOfflineSyncNotice(null);
+    try {
+      const res = await syncPendingOfflineRecords();
+      setOfflineQueue(getOfflineQueue());
+      if (res.synced > 0 && res.remaining === 0) {
+        setOfflineSyncNotice(`Se sincronizaron ${res.synced} planilla(s) pendiente(s) con el servidor.`);
+      } else if (res.remaining > 0 && res.errors?.length > 0) {
+        setOfflineSyncNotice(`Quedan ${res.remaining} planilla(s) sin subir (${res.errors[0].detail}).`);
+      }
+    } finally {
+      setSyncingOffline(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!currentUser) return;
+    // Intentar sincronizar al abrir sesión/cargar la app y cada 60s si hay pendientes
+    if (getOfflineQueue().length > 0 && navigator.onLine) {
+      handleSyncOfflineNow();
+    }
+    const intervalId = setInterval(() => {
+      if (getOfflineQueue().length > 0 && navigator.onLine) {
+        handleSyncOfflineNow();
+      }
+    }, 60000);
+    return () => clearInterval(intervalId);
+  }, [currentUser]);
 
   // Restaurar y validar sesión con el servidor al abrir o recargar
   useEffect(() => {
@@ -126,6 +179,40 @@ export default function App() {
               setActiveTab={setActiveTab}
               onLogout={() => handleLogout()}
             />
+
+            {offlineQueue.length > 0 && (
+              <Box sx={{ px: { xs: 2, md: 4 }, pt: 2 }}>
+                <Alert
+                  severity="warning"
+                  variant="filled"
+                  action={
+                    <Button
+                      color="inherit"
+                      size="small"
+                      disabled={syncingOffline}
+                      onClick={handleSyncOfflineNow}
+                      sx={{ fontWeight: 700 }}
+                    >
+                      {syncingOffline ? 'Sincronizando...' : 'Sincronizar ahora'}
+                    </Button>
+                  }
+                >
+                  Tienes <strong>{offlineQueue.length}</strong> planilla(s) guardada(s) solo en este dispositivo sin subir al servidor
+                  {offlineQueue.length <= 5
+                    ? ` (Solicitudes: ${offlineQueue.map((i) => i.data?.solicitud_num || '?').join(', ')})`
+                    : ''}
+                  . No borres los datos del navegador hasta sincronizarlas.
+                </Alert>
+              </Box>
+            )}
+
+            {offlineSyncNotice && offlineQueue.length === 0 && (
+              <Box sx={{ px: { xs: 2, md: 4 }, pt: 2 }}>
+                <Alert severity="success" onClose={() => setOfflineSyncNotice(null)}>
+                  {offlineSyncNotice}
+                </Alert>
+              </Box>
+            )}
 
             <Box sx={{ flexGrow: 1, pb: 4 }}>
               <ErrorBoundary>

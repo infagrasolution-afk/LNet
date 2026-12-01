@@ -2,7 +2,13 @@ import os
 import json
 import sqlite3
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
+
+VE_TZ = timezone(timedelta(hours=-4))
+
+def now_ve() -> datetime:
+    """Retorna la fecha y hora actual en zona horaria de Venezuela (UTC-4)."""
+    return datetime.now(VE_TZ)
 
 DEFAULT_DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 # Priorizar y auto-detectar disco persistente /var/data de Render

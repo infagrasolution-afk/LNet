@@ -35,6 +35,7 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
   const [loading, setLoading] = useState(true);
 
   const isAdmin = currentUser?.role === 'admin';
+  const canViewFinancials = ['linfante', 'lbetancourt'].includes((currentUser?.username || '').toLowerCase());
 
   const loadData = async () => {
     setLoading(true);
@@ -580,15 +581,17 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
                         </Box>
 
                         <Box sx={{ display: 'flex', gap: 1 }}>
-                          <Tooltip title="Presupuesto Individual NetUno (.xlsx)">
-                            <IconButton
-                              size="small"
-                              onClick={() => downloadNetunoIndividualExcel(rec.id)}
-                              sx={{ color: '#0284c7', border: '1px solid rgba(2, 132, 199, 0.3)' }}
-                            >
-                              <ReceiptLongIcon sx={{ fontSize: 16 }} />
-                            </IconButton>
-                          </Tooltip>
+                          {canViewFinancials && (
+                            <Tooltip title="Presupuesto Individual NetUno (.xlsx)">
+                              <IconButton
+                                size="small"
+                                onClick={() => downloadNetunoIndividualExcel(rec.id)}
+                                sx={{ color: '#0284c7', border: '1px solid rgba(2, 132, 199, 0.3)' }}
+                              >
+                                <ReceiptLongIcon sx={{ fontSize: 16 }} />
+                              </IconButton>
+                            </Tooltip>
+                          )}
 
                           <Tooltip title="Descargar Excel Estándar">
                             <IconButton

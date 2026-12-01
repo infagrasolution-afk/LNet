@@ -235,33 +235,56 @@ export function saveToOfflineQueue(recordData) {
   }
 }
 
-export async function syncPendingOfflineRecords() {
-  const queue = getOfflineQueue();
-  if (!queue || queue.length === 0) return { synced: 0, failed: 0 };
+let _isSyncingOffline = false;
 
+export async function syncPendingOfflineRecords() {
+  if (_isSyncingOffline) return { synced: 0, remaining: getOfflineQueue().length, skipped: true };
+  const queue = getOfflineQueue();
+  if (!queue || queue.length === 0) return { synced: 0, remaining: 0, errors: [] };
+
+  _isSyncingOffline = true;
   const remaining = [];
+  const errors = [];
   let syncedCount = 0;
 
-  for (const item of queue) {
-    try {
-      const res = await authFetch(`${API_BASE}/records`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(item.data),
-      });
-      if (res.ok) {
-        syncedCount++;
-      } else {
-        remaining.push(item);
-      }
-    } catch (err) {
-      remaining.push(item);
-    }
-  }
+  try {
+    for (const item of queue) {
+      try {
+        const res = await authFetch(`${API_BASE}/records`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(item.data),
+        });
+        if (res.ok) {
+          syncedCount++;
+        } else {
+          let detail = `Error HTTP ${res.status}`;
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.detail) detail = errJson.detail;
+          } catch (_) {}
 
-  localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(remaining));
-  window.dispatchEvent(new CustomEvent('lnet-offline-queue-updated'));
-  return { synced: syncedCount, remaining: remaining.length };
+          // Si el servidor confirma que esa solicitud ya fue registrada previamente, no bloquear la cola
+          if (res.status === 400 && detail.includes('ya se encuentra registrada')) {
+            syncedCount++;
+          } else {
+            errors.push({ solicitud: item.data?.solicitud_num || '?', detail });
+            remaining.push({ ...item, lastError: detail });
+          }
+        }
+      } catch (err) {
+        const detail = err?.message || 'Error de conexión';
+        errors.push({ solicitud: item.data?.solicitud_num || '?', detail });
+        remaining.push({ ...item, lastError: detail });
+      }
+    }
+
+    localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(remaining));
+    window.dispatchEvent(new CustomEvent('lnet-offline-queue-updated'));
+    return { synced: syncedCount, remaining: remaining.length, errors };
+  } finally {
+    _isSyncingOffline = false;
+  }
 }
 
 // Escucha reconexión para sincronizar en segundo plano
@@ -350,7 +373,33 @@ export async function getRecords(username = null, startDate = null, endDate = nu
   return data;
 }
 
-export function downloadRecordsExcel(username = null, recordId = null, startDate = null, endDate = null) {
+async function triggerAuthenticatedDownload(url, fallbackFilename) {
+  const res = await authFetch(url);
+  if (!res.ok) {
+    let msg = 'Error al descargar el archivo';
+    try {
+      const errData = await res.json();
+      if (errData?.detail) msg = errData.detail;
+    } catch (_) {}
+    alert(msg);
+    throw new Error(msg);
+  }
+  const disposition = res.headers.get('Content-Disposition') || '';
+  const match = disposition.match(/filename="?([^";]+)"?/i);
+  const filename = match ? match[1] : fallbackFilename;
+
+  const blob = await res.blob();
+  const blobUrl = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = blobUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.URL.revokeObjectURL(blobUrl);
+}
+
+export async function downloadRecordsExcel(username = null, recordId = null, startDate = null, endDate = null) {
   let url = `${API_BASE}/records/export/excel`;
   const params = new URLSearchParams();
   if (recordId) params.append('record_id', recordId);
@@ -358,22 +407,22 @@ export function downloadRecordsExcel(username = null, recordId = null, startDate
   if (startDate) params.append('start_date', startDate);
   if (endDate) params.append('end_date', endDate);
   if (params.toString()) url += `?${params.toString()}`;
-  window.open(url, '_blank');
+  await triggerAuthenticatedDownload(url, `reporte_lnet_${new Date().toISOString().slice(0, 10)}.xlsx`);
 }
 
-export function downloadNetunoIndividualExcel(recordId) {
+export async function downloadNetunoIndividualExcel(recordId) {
   const url = `${API_BASE}/records/${encodeURIComponent(recordId)}/export/netuno-individual`;
-  window.open(url, '_blank');
+  await triggerAuthenticatedDownload(url, `Presupuesto_NetUno_${recordId}.xlsx`);
 }
 
-export function downloadNetunoRelacionExcel(startDate = null, endDate = null, username = null) {
+export async function downloadNetunoRelacionExcel(startDate = null, endDate = null, username = null) {
   let url = `${API_BASE}/records/export/netuno-relacion`;
   const params = new URLSearchParams();
   if (startDate) params.append('start_date', startDate);
   if (endDate) params.append('end_date', endDate);
   if (username) params.append('username', username);
   if (params.toString()) url += `?${params.toString()}`;
-  window.open(url, '_blank');
+  await triggerAuthenticatedDownload(url, `Relacion_Presupuestos_NetUno_${new Date().toISOString().slice(0, 10)}.xlsx`);
 }
 
 export function openRecordPdf(recordId, autoPrint = false) {

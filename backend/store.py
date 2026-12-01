@@ -47,7 +47,7 @@ def backup_data_mirror():
                 pass
                 
         # 3. Respaldo diario automático fechado
-        today_str = datetime.now().strftime("%Y-%m-%d")
+        today_str = database.now_ve().strftime("%Y-%m-%d")
         daily_backup_path = os.path.join(BACKUPS_DIR, f"records_backup_{today_str}.json")
         with open(daily_backup_path, "w", encoding="utf-8") as f:
             json.dump(recs, f, indent=2, ensure_ascii=False)
@@ -108,7 +108,7 @@ def create_user_direct(user: Dict[str, Any]) -> Dict[str, Any]:
         user["password"],
         user.get("role", "user"),
         user.get("status", "activo"),
-        user.get("created_at") or datetime.now().isoformat()
+        user.get("created_at") or database.now_ve().isoformat()
     ))
     conn.commit()
     conn.close()
@@ -185,7 +185,7 @@ def save_users(users: List[Dict[str, Any]]):
             u["password"],
             u.get("role", "user"),
             u.get("status", "activo"),
-            u.get("created_at") or datetime.now().isoformat()
+            u.get("created_at") or database.now_ve().isoformat()
         ))
     conn.commit()
     conn.close()
@@ -285,7 +285,7 @@ def add_record(record: Dict[str, Any]):
         json.dumps(record.get("activities", []), ensure_ascii=False),
         record.get("observations", ""),
         record.get("created_by", ""),
-        record.get("created_at") or datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        record.get("created_at") or database.now_ve().strftime("%Y-%m-%d %H:%M:%S"),
         record.get("email_status", "No enviado"),
         json.dumps(record.get("attachments", []), ensure_ascii=False),
         record.get("gps_lat"),
@@ -329,7 +329,7 @@ def save_records(records: List[Dict[str, Any]]):
             json.dumps(r.get("activities", []), ensure_ascii=False),
             r.get("observations", ""),
             r.get("created_by", ""),
-            r.get("created_at") or datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            r.get("created_at") or database.now_ve().strftime("%Y-%m-%d %H:%M:%S"),
             r.get("email_status", "No enviado"),
             json.dumps(r.get("attachments", []), ensure_ascii=False),
             r.get("gps_lat"),
@@ -346,7 +346,7 @@ def create_full_backup_payload() -> Dict[str, Any]:
     ensure_data_dir()
     return {
         "version": "2.0",
-        "exported_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "exported_at": database.now_ve().strftime("%Y-%m-%d %H:%M:%S"),
         "total_records": len(load_records()),
         "users": load_users(),
         "records": load_records(),
@@ -485,7 +485,7 @@ def add_notification(notification: Dict[str, Any]):
         notification.get("created_by", ""),
         notification.get("created_by_name", ""),
         notification.get("attachments_count", 0),
-        notification.get("created_at") or datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        notification.get("created_at") or database.now_ve().strftime("%Y-%m-%d %H:%M:%S"),
         json.dumps(notification.get("read_by", []), ensure_ascii=False)
     ))
     conn.commit()
@@ -532,7 +532,7 @@ def add_inventory_item(item: Dict[str, Any]) -> Dict[str, Any]:
     ensure_data_dir()
     conn = database.get_db_connection()
     cursor = conn.cursor()
-    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    now_str = database.now_ve().strftime("%Y-%m-%d %H:%M:%S")
     item_id = item.get("id") or f"inv-{str(uuid.uuid4())[:6]}"
     code = item["code"].strip().upper()
     stock = float(item.get("stock", 0))
@@ -592,7 +592,7 @@ def update_inventory_item(item_id: str, item: Dict[str, Any]) -> Dict[str, Any]:
     ensure_data_dir()
     conn = database.get_db_connection()
     cursor = conn.cursor()
-    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    now_str = database.now_ve().strftime("%Y-%m-%d %H:%M:%S")
 
     cursor.execute("""
         UPDATE inventory SET
@@ -652,7 +652,7 @@ def adjust_inventory_stock(
     if new_stock < 0:
         new_stock = 0.0
 
-    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    now_str = database.now_ve().strftime("%Y-%m-%d %H:%M:%S")
 
     cursor.execute("UPDATE inventory SET stock = ?, updated_at = ? WHERE id = ?;", (new_stock, now_str, item_id))
 
