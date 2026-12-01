@@ -66,6 +66,60 @@ def get_attachment_path(record_id: str, filename: str) -> str:
     safe_filename = os.path.basename(filename)
     return os.path.join(ATTACHMENTS_DIR, record_id, safe_filename)
 
+def save_attachment_blob(
+    att_id: str,
+    record_id: str,
+    filename: str,
+    original_name: str,
+    content_type: str,
+    content_bytes: bytes,
+) -> None:
+    """Guarda el archivo adjunto codificado en Base64 en la base de datos (persistente en Neon/PostgreSQL)."""
+    import base64
+    ensure_data_dir()
+    conn = database.get_db_connection()
+    cursor = conn.cursor()
+    b64 = base64.b64encode(content_bytes).decode("ascii")
+    cursor.execute("""
+        INSERT INTO attachments (id, record_id, filename, original_name, content_type, size, data_base64, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT (id) DO NOTHING;
+    """, (
+        att_id,
+        record_id,
+        os.path.basename(filename),
+        original_name,
+        content_type,
+        len(content_bytes),
+        b64,
+        database.now_ve().strftime("%Y-%m-%d %H:%M:%S"),
+    ))
+    conn.commit()
+    conn.close()
+
+def get_attachment_blob(record_id: str, filename: str) -> Optional[Dict[str, Any]]:
+    """Recupera un archivo adjunto desde la base de datos si existe."""
+    import base64
+    ensure_data_dir()
+    conn = database.get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT filename, original_name, content_type, data_base64
+        FROM attachments
+        WHERE record_id = ? AND filename = ?
+        LIMIT 1;
+    """, (record_id, os.path.basename(filename)))
+    row = cursor.fetchone()
+    conn.close()
+    if not row:
+        return None
+    return {
+        "filename": row["filename"],
+        "original_name": row["original_name"] or row["filename"],
+        "content_type": row["content_type"] or "application/octet-stream",
+        "content_bytes": base64.b64decode(row["data_base64"]),
+    }
+
 # ==========================================
 # USUARIOS
 # ==========================================

@@ -4,11 +4,28 @@ import sqlite3
 import uuid
 from datetime import datetime, timezone, timedelta
 
+try:
+    import psycopg2
+    from psycopg2.extras import RealDictCursor
+except ImportError:
+    psycopg2 = None
+    RealDictCursor = None
+
 VE_TZ = timezone(timedelta(hours=-4))
 
 def now_ve() -> datetime:
     """Retorna la fecha y hora actual en zona horaria de Venezuela (UTC-4)."""
     return datetime.now(VE_TZ)
+
+def _get_database_url() -> str:
+    url = os.getenv("DATABASE_URL", "").strip()
+    if url.startswith("postgres://"):
+        url = "postgresql://" + url[len("postgres://"):]
+    return url
+
+def is_postgres() -> bool:
+    url = _get_database_url()
+    return url.startswith("postgresql://")
 
 DEFAULT_DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 # Priorizar y auto-detectar disco persistente /var/data de Render
@@ -18,8 +35,65 @@ else:
     DATA_DIR = os.getenv("DATA_DIR", DEFAULT_DATA_DIR)
 DB_FILE = os.path.join(DATA_DIR, "lnet.db")
 
+
+class _PGCursorWrapper:
+    """Adaptador ligero para ejecutar consultas con placeholders '?' en PostgreSQL."""
+    def __init__(self, cur):
+        self._cur = cur
+
+    def execute(self, sql: str, params=None):
+        pg_sql = sql.replace("?", "%s")
+        if params is None:
+            self._cur.execute(pg_sql)
+        else:
+            self._cur.execute(pg_sql, params)
+        return self
+
+    def fetchone(self):
+        return self._cur.fetchone()
+
+    def fetchall(self):
+        return self._cur.fetchall()
+
+    @property
+    def rowcount(self):
+        return self._cur.rowcount
+
+    def close(self):
+        self._cur.close()
+
+
+class _PGConnectionWrapper:
+    """Adaptador de conexión PostgreSQL (Neon) compatible con el patrón usado en store.py."""
+    def __init__(self, conn):
+        self._conn = conn
+
+    def cursor(self):
+        return _PGCursorWrapper(self._conn.cursor(cursor_factory=RealDictCursor))
+
+    def execute(self, sql: str, params=None):
+        cur = self.cursor()
+        cur.execute(sql, params)
+        return cur
+
+    def commit(self):
+        self._conn.commit()
+
+    def rollback(self):
+        self._conn.rollback()
+
+    def close(self):
+        self._conn.close()
+
+
 def get_db_connection():
-    """Retorna una conexión a SQLite con WAL mode y soporte de claves foráneas."""
+    """Retorna una conexión a PostgreSQL (Neon) si DATABASE_URL está configurada, o a SQLite local."""
+    if is_postgres():
+        if psycopg2 is None:
+            raise RuntimeError("psycopg2-binary no está instalado pero DATABASE_URL está configurada.")
+        conn = psycopg2.connect(_get_database_url(), connect_timeout=15)
+        return _PGConnectionWrapper(conn)
+
     if not os.path.exists(DATA_DIR):
         os.makedirs(DATA_DIR, exist_ok=True)
     
@@ -131,6 +205,20 @@ def init_db():
         );
     """)
 
+    # 7. Tabla de Archivos Adjuntos (Persistencia en BD para entornos sin disco persistente)
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS attachments (
+            id TEXT PRIMARY KEY,
+            record_id TEXT NOT NULL,
+            filename TEXT NOT NULL,
+            original_name TEXT,
+            content_type TEXT,
+            size INTEGER DEFAULT 0,
+            data_base64 TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+    """)
+
     conn.commit()
     conn.close()
 
@@ -227,8 +315,9 @@ def _migrate_from_json_and_seed_defaults():
 
         for u in users_to_import:
             cursor.execute("""
-                INSERT OR IGNORE INTO users (id, name, cedula, username, password, role, status, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+                INSERT INTO users (id, name, cedula, username, password, role, status, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT DO NOTHING;
             """, (
                 u.get("id") or str(uuid.uuid4()),
                 u.get("name"),
@@ -237,11 +326,11 @@ def _migrate_from_json_and_seed_defaults():
                 u.get("password"),
                 u.get("role", "user"),
                 u.get("status", "activo"),
-                u.get("created_at", datetime.now().isoformat())
+                u.get("created_at", now_ve().isoformat())
             ))
         conn.commit()
 
-    # Sincronizar Registros base desde records.json (INSERT OR IGNORE: preserva 100% de datos existentes sin sobreescribir)
+    # Sincronizar Registros base desde records.json (ON CONFLICT DO NOTHING: preserva 100% de datos existentes)
     json_records_path = os.path.join(DATA_DIR, "records.json")
     default_records_path = os.path.join(DEFAULT_DATA_DIR, "records.json")
     recs_to_import = []
@@ -262,11 +351,12 @@ def _migrate_from_json_and_seed_defaults():
     if recs_to_import:
         for r in recs_to_import:
             cursor.execute("""
-                INSERT OR IGNORE INTO records (
+                INSERT INTO records (
                     id, solicitud_num, client_name, activities_json, observations,
                     created_by, created_at, email_status, attachments_json,
                     gps_lat, gps_lng, gps_accuracy, signature_data
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT DO NOTHING;
             """, (
                 r.get("id") or str(uuid.uuid4())[:8].upper(),
                 str(r.get("solicitud_num", "")),
@@ -274,7 +364,7 @@ def _migrate_from_json_and_seed_defaults():
                 json.dumps(r.get("activities", []), ensure_ascii=False) if isinstance(r.get("activities"), list) else str(r.get("activities", "[]")),
                 r.get("observations", ""),
                 r.get("created_by", ""),
-                r.get("created_at", datetime.now().strftime("%Y-%m-%d %H:%M:%S")),
+                r.get("created_at", now_ve().strftime("%Y-%m-%d %H:%M:%S")),
                 r.get("email_status", "No enviado"),
                 json.dumps(r.get("attachments", []), ensure_ascii=False) if isinstance(r.get("attachments"), list) else str(r.get("attachments", "[]")),
                 r.get("gps_lat"),
@@ -294,11 +384,12 @@ def _migrate_from_json_and_seed_defaults():
                     notifs = json.load(f)
                     for n in notifs:
                         cursor.execute("""
-                            INSERT OR IGNORE INTO notifications (
+                            INSERT INTO notifications (
                                 id, type, title, message, record_id, solicitud_num,
                                 client_name, created_by, created_by_name, attachments_count,
                                 created_at, read_by_json
-                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            ON CONFLICT DO NOTHING;
                         """, (
                             n.get("id") or str(uuid.uuid4())[:8],
                             n.get("type", "new_record"),
@@ -310,7 +401,7 @@ def _migrate_from_json_and_seed_defaults():
                             n.get("created_by", ""),
                             n.get("created_by_name", ""),
                             n.get("attachments_count", 0),
-                            n.get("created_at", datetime.now().strftime("%Y-%m-%d %H:%M:%S")),
+                            n.get("created_at", now_ve().strftime("%Y-%m-%d %H:%M:%S")),
                             json.dumps(n.get("read_by", []), ensure_ascii=False)
                         ))
                     conn.commit()
@@ -331,7 +422,10 @@ def _migrate_from_json_and_seed_defaults():
                 pass
         
         for k, v in default_settings.items():
-            cursor.execute("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?);", (k, str(v)))
+            cursor.execute(
+                "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;",
+                (k, str(v))
+            )
         conn.commit()
 
     # Inicializar Catálogo de Inventario por Defecto si está vacío

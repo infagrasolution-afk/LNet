@@ -883,6 +883,16 @@ def get_record_pdf(record_id: str):
 
 @app.get("/api/attachments/{record_id}/{filename}")
 def get_attachment(record_id: str, filename: str):
+    # 1. Buscar primero en base de datos (Neon / PostgreSQL o SQLite)
+    db_att = store.get_attachment_blob(record_id, filename)
+    if db_att:
+        return Response(
+            content=db_att["content_bytes"],
+            media_type=db_att["content_type"],
+            headers={"Content-Disposition": f'inline; filename="{db_att["filename"]}"'}
+        )
+
+    # 2. Fallback a archivo en disco local
     file_path = store.get_attachment_path(record_id, filename)
     if not os.path.exists(file_path) or not os.path.isfile(file_path):
         raise HTTPException(status_code=404, detail="Archivo adjunto no encontrado.")
@@ -962,16 +972,34 @@ async def create_record(request: Request):
                 dest_path = os.path.join(rec_attach_dir, saved_filename)
 
                 content_bytes = await uf.read()
-                with open(dest_path, "wb") as f_out:
-                    f_out.write(content_bytes)
-
                 guessed_content_type, _ = mimetypes.guess_type(orig_name)
+                final_ct = uf.content_type or guessed_content_type or "application/octet-stream"
+
+                # Guardar en BD (persistente en Neon) y además en disco local como respaldo
+                try:
+                    store.save_attachment_blob(
+                        att_id=f"{record_id}_{file_uuid}",
+                        record_id=record_id,
+                        filename=saved_filename,
+                        original_name=orig_name,
+                        content_type=final_ct,
+                        content_bytes=content_bytes,
+                    )
+                except Exception as db_att_err:
+                    print(f"Error saving attachment blob to DB: {db_att_err}")
+
+                try:
+                    with open(dest_path, "wb") as f_out:
+                        f_out.write(content_bytes)
+                except Exception:
+                    pass
+
                 saved_attachments.append({
                     "id": file_uuid,
                     "original_name": orig_name,
                     "filename": saved_filename,
                     "size": len(content_bytes),
-                    "content_type": uf.content_type or guessed_content_type or "application/octet-stream",
+                    "content_type": final_ct,
                     "url": f"/api/attachments/{record_id}/{saved_filename}"
                 })
             except Exception as e:
