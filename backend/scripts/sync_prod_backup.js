@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const BACKUP_URL = process.env.LNET_BACKUP_URL || 'https://lnet-4w8a.onrender.com/api/system/backup/download';
+const BACKUP_URL = process.env.LNET_BACKUP_URL || 'https://lnet-s0q6.onrender.com/api/system/backup/download';
 const DATA_DIR = path.resolve(__dirname, '..', 'data');
 const TARGET_FILE = path.join(DATA_DIR, 'backup_produccion.json');
 const TEMP_FILE = path.join(DATA_DIR, 'backup_produccion.json.tmp');

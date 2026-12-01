@@ -636,12 +636,12 @@ export default function FormSection({ currentUser, onSaveRecord }) {
 
       <Paper elevation={3} sx={{ p: { xs: 2, sm: 4 }, borderRadius: { xs: 2, sm: 3 } }}>
         <Box sx={{ display: 'flex', alignItems: 'center', mb: 3, gap: 1.5 }}>
-          <BuildIcon sx={{ color: '#38bdf8', fontSize: { xs: 28, sm: 32 } }} />
+          <BuildIcon sx={{ color: '#0284c7', fontSize: { xs: 28, sm: 32 } }} />
           <Box>
-            <Typography variant="h5" sx={{ fontWeight: 800, color: '#f8fafc', fontSize: { xs: '1.2rem', sm: '1.5rem' } }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, color: '#0f172a', fontSize: { xs: '1.2rem', sm: '1.5rem' } }}>
               Formulario de Carga: Ejecución de Actividades
             </Typography>
-            <Typography variant="body2" sx={{ color: '#94a3b8' }}>
+            <Typography variant="body2" sx={{ color: '#64748b' }}>
               Registre la solicitud, materiales utilizados, ubicación GPS, fotos y firma digital
             </Typography>
           </Box>
@@ -689,8 +689,8 @@ export default function FormSection({ currentUser, onSaveRecord }) {
             mb: 4,
             p: 2,
             borderRadius: 2.5,
-            backgroundColor: gpsLocation ? 'rgba(16, 185, 129, 0.08)' : 'rgba(15, 23, 42, 0.4)',
-            border: gpsLocation ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(255, 255, 255, 0.08)',
+            backgroundColor: gpsLocation ? 'rgba(16, 185, 129, 0.08)' : '#f8fafc',
+            border: gpsLocation ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid #e2e8f0',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -714,7 +714,7 @@ export default function FormSection({ currentUser, onSaveRecord }) {
               <LocationOnIcon />
             </Box>
             <Box>
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#f8fafc' }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#0f172a' }}>
                 Ubicación GPS en Terreno
               </Typography>
               {gpsLocation ? (
@@ -722,7 +722,7 @@ export default function FormSection({ currentUser, onSaveRecord }) {
                   <CheckCircleIcon sx={{ fontSize: 16 }} /> Coordenadas: {gpsLocation.lat}, {gpsLocation.lng} (±{gpsLocation.accuracy}m)
                 </Typography>
               ) : (
-                <Typography variant="caption" sx={{ color: '#94a3b8' }}>
+                <Typography variant="caption" sx={{ color: '#64748b' }}>
                   Registre las coordenadas exactas de la instalación para el reporte oficial
                 </Typography>
               )}
@@ -764,21 +764,21 @@ export default function FormSection({ currentUser, onSaveRecord }) {
         </Box>
 
         {/* Section 2: Execution of Activities Table */}
-        <Typography variant="h6" sx={{ mb: 2, fontWeight: 700, color: '#38bdf8' }}>
+        <Typography variant="h6" sx={{ mb: 2, fontWeight: 700, color: '#0284c7' }}>
           EJECUCIÓN DE ACTIVIDADES Y MATERIALES
         </Typography>
 
-        <TableContainer component={Paper} variant="outlined" sx={{ mb: 4, borderRadius: 3, overflowX: 'auto', backgroundColor: 'rgba(15, 23, 42, 0.4)' }}>
+        <TableContainer component={Paper} variant="outlined" sx={{ mb: 4, borderRadius: 3, overflowX: 'auto', backgroundcolor: '#0f172a' }}>
           <Table size="small" sx={{ minWidth: 550 }}>
             <TableHead sx={{ backgroundColor: 'rgba(56, 189, 248, 0.12)', borderBottom: '1px solid rgba(56, 189, 248, 0.3)' }}>
               <TableRow>
-                <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700, width: '60px' }}>
+                <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700, width: '60px' }}>
                   Marcar
                 </TableCell>
-                <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>
+                <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>
                   CODIGO SAP / MATERIAL UTILIZADO
                 </TableCell>
-                <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700, width: '180px' }}>
+                <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700, width: '180px' }}>
                   Unid / MTS
                 </TableCell>
               </TableRow>
@@ -814,7 +814,7 @@ export default function FormSection({ currentUser, onSaveRecord }) {
                             height: 20,
                             fontSize: '0.68rem',
                             backgroundColor: 'rgba(56, 189, 248, 0.08)',
-                            color: '#38bdf8',
+                            color: '#0284c7',
                             border: '1px solid rgba(56, 189, 248, 0.2)',
                           }}
                         />
@@ -882,7 +882,7 @@ export default function FormSection({ currentUser, onSaveRecord }) {
         </TableContainer>
 
         {/* Section 3: Observations */}
-        <Typography variant="h6" sx={{ mb: 1, fontWeight: 700, color: '#38bdf8' }}>
+        <Typography variant="h6" sx={{ mb: 1, fontWeight: 700, color: '#0284c7' }}>
           DETALLES Y OBSERVACIONES
         </Typography>
 
@@ -906,13 +906,13 @@ export default function FormSection({ currentUser, onSaveRecord }) {
         </Box>
 
         {/* Section 5: Attachments and Camera Capture */}
-        <Box sx={{ mb: 4, p: { xs: 2, sm: 3 }, borderRadius: 3, backgroundColor: 'rgba(15, 23, 42, 0.5)', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+        <Box sx={{ mb: 4, p: { xs: 2, sm: 3 }, borderRadius: 3, backgroundcolor: '#0f172a', border: '1px solid #e2e8f0' }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' }, flexDirection: { xs: 'column', sm: 'row' }, gap: 2, mb: 2 }}>
             <Box>
-              <Typography variant="h6" sx={{ fontWeight: 700, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Typography variant="h6" sx={{ fontWeight: 700, color: '#0284c7', display: 'flex', alignItems: 'center', gap: 1 }}>
                 <AttachFileIcon /> Evidencias y Archivos Adjuntos
               </Typography>
-              <Typography variant="caption" sx={{ color: '#94a3b8' }}>
+              <Typography variant="caption" sx={{ color: '#64748b' }}>
                 Cargue documentos PDF, planillas Excel o fotografías (las imágenes se optimizan automáticamente)
               </Typography>
             </Box>
@@ -938,7 +938,7 @@ export default function FormSection({ currentUser, onSaveRecord }) {
                   borderRadius: 2,
                   borderColor: 'rgba(56, 189, 248, 0.4)',
                   backgroundColor: 'rgba(56, 189, 248, 0.08)',
-                  color: '#38bdf8',
+                  color: '#0284c7',
                 }}
               >
                 {compressing ? 'Procesando...' : 'Cargar Archivo (PDF, Excel, Foto)'}
@@ -985,8 +985,8 @@ export default function FormSection({ currentUser, onSaveRecord }) {
                       display: 'flex',
                       alignItems: 'center',
                       gap: 1.5,
-                      backgroundColor: 'rgba(15, 23, 42, 0.8)',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      backgroundcolor: '#0f172a',
+                      border: '1px solid #e2e8f0',
                       borderRadius: 2,
                       position: 'relative',
                     }}
@@ -1043,7 +1043,7 @@ export default function FormSection({ currentUser, onSaveRecord }) {
                           height: 48,
                           borderRadius: 1.5,
                           backgroundColor: 'rgba(56, 189, 248, 0.15)',
-                          color: '#38bdf8',
+                          color: '#0284c7',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -1058,12 +1058,12 @@ export default function FormSection({ currentUser, onSaveRecord }) {
                       <Typography
                         variant="body2"
                         noWrap
-                        sx={{ fontWeight: 600, color: '#f8fafc', fontSize: '0.85rem' }}
+                        sx={{ fontWeight: 600, color: '#0f172a', fontSize: '0.85rem' }}
                         title={item.name}
                       >
                         {item.name}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#94a3b8' }}>
+                      <Typography variant="caption" sx={{ color: '#64748b' }}>
                         {formatFileSize(item.size)} • {item.type.toUpperCase()}
                         {item.originalSize && item.originalSize > item.size && (
                           <span style={{ color: '#10b981', marginLeft: '4px' }}>
@@ -1078,7 +1078,7 @@ export default function FormSection({ currentUser, onSaveRecord }) {
                         size="small"
                         onClick={() => handleRemoveAttachedFile(item.id)}
                         sx={{
-                          color: '#94a3b8',
+                          color: '#64748b',
                           '&:hover': { color: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.15)' },
                         }}
                       >

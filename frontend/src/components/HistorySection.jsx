@@ -167,7 +167,7 @@ function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
       <TableRow>
         <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={6}>
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <Box sx={{ margin: 2, p: 2.5, backgroundColor: 'rgba(15, 23, 42, 0.65)', borderRadius: 3, border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+            <Box sx={{ margin: 2, p: 2.5, backgroundcolor: '#0f172a', borderRadius: 3, border: '1px solid #e2e8f0' }}>
               {/* Quick NetUno Individual Export banner (Solo linfante y lbetancourt) */}
               {canViewFinancials && (
                 <Box
@@ -185,8 +185,8 @@ function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
                   }}
                 >
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <ReceiptLongIcon sx={{ color: '#38bdf8' }} />
-                    <Typography variant="body2" sx={{ color: '#e0f2fe', fontWeight: 600 }}>
+                    <ReceiptLongIcon sx={{ color: '#0284c7' }} />
+                    <Typography variant="body2" sx={{ color: '#0369a1', fontWeight: 600 }}>
                       Presupuesto Individual NetUno para Solicitud #{record.solicitud_num}
                     </Typography>
                   </Box>
@@ -233,7 +233,7 @@ function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
                     size="small"
                     sx={{
                       backgroundColor: 'rgba(56, 189, 248, 0.12)',
-                      color: '#38bdf8',
+                      color: '#0284c7',
                       border: '1px solid rgba(56, 189, 248, 0.3)',
                       fontWeight: 600,
                     }}
@@ -242,29 +242,29 @@ function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
               </Box>
 
               {/* Materials & Activities */}
-              <Typography variant="subtitle2" sx={{ color: '#38bdf8', fontWeight: 700 }} gutterBottom>
+              <Typography variant="subtitle2" sx={{ color: '#0284c7', fontWeight: 700 }} gutterBottom>
                 Detalle de Actividades Ejecutadas ({executedItems.length} materiales/tareas):
               </Typography>
 
               {executedItems.length === 0 ? (
-                <Typography variant="body2" sx={{ color: '#94a3b8', mb: 2 }}>
+                <Typography variant="body2" sx={{ color: '#64748b', mb: 2 }}>
                   No se seleccionaron materiales ni actividades en este registro.
                 </Typography>
               ) : (
                 <Table size="small" sx={{ mb: 3, backgroundColor: 'rgba(7, 11, 20, 0.4)', borderRadius: 2 }}>
                   <TableHead sx={{ backgroundColor: 'rgba(56, 189, 248, 0.1)' }}>
                     <TableRow>
-                      <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>Material / Actividad</TableCell>
-                      <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700 }}>Detalle / Especificación</TableCell>
-                      <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700 }}>Unid / MTS</TableCell>
+                      <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>Material / Actividad</TableCell>
+                      <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700 }}>Detalle / Especificación</TableCell>
+                      <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700 }}>Unid / MTS</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
                     {executedItems.map((act, i) => (
                       <TableRow key={i}>
-                        <TableCell sx={{ color: '#e2e8f0' }}>{act.description || act.name}</TableCell>
-                        <TableCell align="center" sx={{ color: '#94a3b8' }}>{act.detail || '-'}</TableCell>
-                        <TableCell align="center" sx={{ fontWeight: 700, color: '#38bdf8' }}>
+                        <TableCell sx={{ color: '#1e293b' }}>{act.description || act.name}</TableCell>
+                        <TableCell align="center" sx={{ color: '#64748b' }}>{act.detail || '-'}</TableCell>
+                        <TableCell align="center" sx={{ fontWeight: 700, color: '#0284c7' }}>
                           {act.unid_mts || '1'}
                         </TableCell>
                       </TableRow>
@@ -274,17 +274,17 @@ function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
               )}
 
               {/* Technical Observations */}
-              <Typography variant="subtitle2" sx={{ color: '#38bdf8', fontWeight: 700 }} gutterBottom>
+              <Typography variant="subtitle2" sx={{ color: '#0284c7', fontWeight: 700 }} gutterBottom>
                 Observaciones Técnicas:
               </Typography>
-              <Typography variant="body2" sx={{ color: '#cbd5e1', mb: 3, fontStyle: record.observations ? 'normal' : 'italic' }}>
+              <Typography variant="body2" sx={{ color: '#334155', mb: 3, fontStyle: record.observations ? 'normal' : 'italic' }}>
                 {record.observations || 'Sin observaciones adicionales.'}
               </Typography>
 
               {/* Digital Signature Box if present */}
               {record.signature_data && (
-                <Box sx={{ mb: 3, p: 2, backgroundColor: 'rgba(7, 11, 20, 0.5)', borderRadius: 2, border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                  <Typography variant="subtitle2" sx={{ color: '#38bdf8', fontWeight: 700, mb: 1, display: 'flex', alignItems: 'center', gap: 0.8 }}>
+                <Box sx={{ mb: 3, p: 2, backgroundColor: 'rgba(7, 11, 20, 0.5)', borderRadius: 2, border: '1px solid #e2e8f0' }}>
+                  <Typography variant="subtitle2" sx={{ color: '#0284c7', fontWeight: 700, mb: 1, display: 'flex', alignItems: 'center', gap: 0.8 }}>
                     <DrawIcon sx={{ fontSize: 18 }} /> Firma Digital Capturada:
                   </Typography>
                   <Box
@@ -294,7 +294,7 @@ function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
                     sx={{
                       maxHeight: 80,
                       maxWidth: 240,
-                      backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                      backgroundcolor: '#0f172a',
                       borderRadius: 1.5,
                       p: 1,
                       border: '1px dashed rgba(255, 255, 255, 0.2)',
@@ -306,8 +306,8 @@ function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
               {/* Attachments / Evidences Section */}
               {attachments.length > 0 && (
                 <>
-                  <Divider sx={{ my: 2, borderColor: 'rgba(255, 255, 255, 0.08)' }} />
-                  <Typography variant="subtitle2" sx={{ color: '#38bdf8', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
+                  <Divider sx={{ my: 2, bordercolor: '#334155' }} />
+                  <Typography variant="subtitle2" sx={{ color: '#0284c7', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
                     <AttachFileIcon sx={{ fontSize: 18 }} /> Evidencias y Archivos Adjuntos ({attachments.length}):
                   </Typography>
 
@@ -333,7 +333,7 @@ function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
                               alignItems: 'center',
                               gap: 1.5,
                               backgroundColor: 'rgba(7, 11, 20, 0.7)',
-                              border: '1px solid rgba(255, 255, 255, 0.1)',
+                              border: '1px solid #e2e8f0',
                               borderRadius: 2,
                             }}
                           >
@@ -394,7 +394,7 @@ function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
                                   height: 48,
                                   borderRadius: 1.5,
                                   backgroundColor: 'rgba(56, 189, 248, 0.15)',
-                                  color: '#38bdf8',
+                                  color: '#0284c7',
                                   display: 'flex',
                                   alignItems: 'center',
                                   justifyContent: 'center',
@@ -410,12 +410,12 @@ function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
                               <Typography
                                 variant="body2"
                                 noWrap
-                                sx={{ fontWeight: 600, color: '#f8fafc', fontSize: '0.85rem' }}
+                                sx={{ fontWeight: 600, color: '#0f172a', fontSize: '0.85rem' }}
                                 title={att.original_name}
                               >
                                 {att.original_name}
                               </Typography>
-                              <Typography variant="caption" sx={{ color: '#94a3b8' }}>
+                              <Typography variant="caption" sx={{ color: '#64748b' }}>
                                 {formatFileSize(att.size)}
                               </Typography>
                             </Box>
@@ -430,7 +430,7 @@ function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
                                     window.open(fileUrl, '_blank');
                                   }
                                 }}
-                                sx={{ color: '#38bdf8' }}
+                                sx={{ color: '#0284c7' }}
                               >
                                 {isImg ? <VisibilityIcon fontSize="small" /> : <OpenInNewIcon fontSize="small" />}
                               </IconButton>
@@ -456,21 +456,21 @@ function RecordRow({ record, isAdmin, canViewFinancials, onRecordDeleted }) {
           fullWidth
           PaperProps={{
             sx: {
-              backgroundColor: '#0f172a',
+              backgroundcolor: '#0f172a',
               borderRadius: 3,
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              border: '1px solid #e2e8f0',
             },
           }}
         >
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 2, borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
-            <Typography variant="subtitle1" sx={{ color: '#f8fafc', fontWeight: 700 }} noWrap>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 2, borderBottom: '1px solid #e2e8f0' }}>
+            <Typography variant="subtitle1" sx={{ color: '#0f172a', fontWeight: 700 }} noWrap>
               📷 {previewPhoto.title}
             </Typography>
-            <IconButton onClick={() => setPreviewPhoto(null)} sx={{ color: '#94a3b8' }}>
+            <IconButton onClick={() => setPreviewPhoto(null)} sx={{ color: '#64748b' }}>
               <CloseIcon />
             </IconButton>
           </Box>
-          <DialogContent sx={{ textAlign: 'center', p: 2, backgroundColor: '#070b14' }}>
+          <DialogContent sx={{ textAlign: 'center', p: 2, backgroundColor: '#f1f5f9' }}>
             <Box
               component="img"
               src={previewPhoto.url}
@@ -553,12 +553,12 @@ export default function HistorySection({ currentUser }) {
         {/* Header and Top Action Buttons */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' }, flexDirection: { xs: 'column', sm: 'row' }, gap: 2, mb: 3 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-            <HistoryIcon sx={{ color: '#38bdf8', fontSize: { xs: 28, sm: 32 } }} />
+            <HistoryIcon sx={{ color: '#0284c7', fontSize: { xs: 28, sm: 32 } }} />
             <Box>
-              <Typography variant="h5" sx={{ fontWeight: 800, color: '#f8fafc', fontSize: { xs: '1.2rem', sm: '1.5rem' } }}>
+              <Typography variant="h5" sx={{ fontWeight: 800, color: '#0f172a', fontSize: { xs: '1.2rem', sm: '1.5rem' } }}>
                 Historial de Solicitudes y Actividades
               </Typography>
-              <Typography variant="body2" sx={{ color: '#94a3b8' }}>
+              <Typography variant="body2" sx={{ color: '#64748b' }}>
                 {isAdmin
                   ? 'Visualización general de planillas cargadas con filtros por rango de fecha y reportes NetUno'
                   : `Planillas cargadas por el técnico: ${currentUser?.name || currentUser?.username || 'Técnico'}`}
@@ -629,8 +629,8 @@ export default function HistorySection({ currentUser }) {
             p: 2,
             mb: 3,
             borderRadius: 2.5,
-            backgroundColor: 'rgba(15, 23, 42, 0.6)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            backgroundcolor: '#0f172a',
+            border: '1px solid #e2e8f0',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -647,7 +647,7 @@ export default function HistorySection({ currentUser }) {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               InputProps={{
-                startAdornment: <SearchIcon sx={{ color: '#94a3b8', mr: 1 }} />,
+                startAdornment: <SearchIcon sx={{ color: '#64748b', mr: 1 }} />,
               }}
             />
           </Box>
@@ -696,8 +696,8 @@ export default function HistorySection({ currentUser }) {
                 startIcon={<RestartAltIcon />}
                 onClick={handleClearFilter}
                 sx={{
-                  color: '#94a3b8',
-                  borderColor: 'rgba(255, 255, 255, 0.2)',
+                  color: '#64748b',
+                  bordercolor: '#334155',
                   textTransform: 'none',
                   '&:hover': { borderColor: '#ef4444', color: '#ef4444' },
                 }}
@@ -717,7 +717,7 @@ export default function HistorySection({ currentUser }) {
               onDelete={handleClearFilter}
               sx={{
                 backgroundColor: 'rgba(56, 189, 248, 0.12)',
-                color: '#38bdf8',
+                color: '#0284c7',
                 border: '1px solid rgba(56, 189, 248, 0.3)',
                 fontWeight: 600,
                 fontSize: '0.85rem',
@@ -732,7 +732,7 @@ export default function HistorySection({ currentUser }) {
           </Box>
         ) : filteredRecords.length === 0 ? (
           <Box sx={{ p: 4, textAlign: 'center' }}>
-            <Typography variant="body1" sx={{ color: '#94a3b8' }}>
+            <Typography variant="body1" sx={{ color: '#64748b' }}>
               No se encontraron registros de actividades.
             </Typography>
           </Box>
@@ -742,11 +742,11 @@ export default function HistorySection({ currentUser }) {
               <TableHead sx={{ backgroundColor: 'rgba(56, 189, 248, 0.1)' }}>
                 <TableRow>
                   <TableCell style={{ width: '40px' }} />
-                  <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>SOLICITUD</TableCell>
-                  <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>CLIENTE / RAZÓN SOCIAL</TableCell>
-                  <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>TÉCNICO</TableCell>
-                  <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>FECHA / HORA</TableCell>
-                  <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700 }}>REPORTES</TableCell>
+                  <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>SOLICITUD</TableCell>
+                  <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>CLIENTE / RAZÓN SOCIAL</TableCell>
+                  <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>TÉCNICO</TableCell>
+                  <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>FECHA / HORA</TableCell>
+                  <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700 }}>REPORTES</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>

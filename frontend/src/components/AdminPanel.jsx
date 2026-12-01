@@ -302,12 +302,12 @@ export default function AdminPanel() {
       <Paper elevation={3} sx={{ p: { xs: 2, sm: 4 }, borderRadius: { xs: 2, sm: 3 }, mb: 4 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: { xs: 'stretch', sm: 'center' }, flexDirection: { xs: 'column', sm: 'row' }, gap: 2, mb: 3 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-            <AdminPanelSettingsIcon sx={{ color: '#38bdf8', fontSize: { xs: 28, sm: 32 } }} />
+            <AdminPanelSettingsIcon sx={{ color: '#0284c7', fontSize: { xs: 28, sm: 32 } }} />
             <Box>
-              <Typography variant="h5" sx={{ fontWeight: 800, color: '#f8fafc', fontSize: { xs: '1.2rem', sm: '1.5rem' } }}>
+              <Typography variant="h5" sx={{ fontWeight: 800, color: '#0f172a', fontSize: { xs: '1.2rem', sm: '1.5rem' } }}>
                 Gestión de Usuarios del Sistema
               </Typography>
-              <Typography variant="body2" sx={{ color: '#94a3b8' }}>
+              <Typography variant="body2" sx={{ color: '#64748b' }}>
                 Administrar permisos, crear usuarios y bloquear / desbloquear accesos
               </Typography>
             </Box>
@@ -328,21 +328,21 @@ export default function AdminPanel() {
 
         {loadingUsers ? (
           <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-            <CircularProgress sx={{ color: '#38bdf8' }} />
+            <CircularProgress sx={{ color: '#0284c7' }} />
           </Box>
         ) : (
-          <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 3, overflowX: 'auto', backgroundColor: 'rgba(15, 23, 42, 0.4)' }}>
+          <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 3, overflowX: 'auto', backgroundcolor: '#0f172a' }}>
             <Table size="medium" sx={{ minWidth: 600 }}>
               <TableHead sx={{ backgroundColor: 'rgba(56, 189, 248, 0.12)', borderBottom: '1px solid rgba(56, 189, 248, 0.3)' }}>
                 <TableRow>
-                  <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>Nombre y Apellido</TableCell>
-                  <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>Usuario</TableCell>
-                  <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>Cédula</TableCell>
-                  <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>Rol</TableCell>
-                  <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700 }}>
+                  <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>Nombre y Apellido</TableCell>
+                  <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>Usuario</TableCell>
+                  <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>Cédula</TableCell>
+                  <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>Rol</TableCell>
+                  <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700 }}>
                     Estado
                   </TableCell>
-                  <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700 }}>
+                  <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700 }}>
                     Acciones
                   </TableCell>
                 </TableRow>
@@ -375,7 +375,7 @@ export default function AdminPanel() {
                                 fontWeight: 700,
                                 fontSize: '0.85rem',
                                 '&:before': { borderBottomColor: 'rgba(255,255,255,0.15)' },
-                                '&:hover:not(.Mui-disabled):before': { borderBottomColor: '#38bdf8' },
+                                '&:hover:not(.Mui-disabled):before': { borderBottomcolor: '#0284c7' },
                               }}
                             >
                               <MenuItem value="user">Usuario (Técnico)</MenuItem>
@@ -430,12 +430,12 @@ export default function AdminPanel() {
       {/* Gmail Email SMTP Configuration Section */}
       <Paper elevation={3} sx={{ p: 4, borderRadius: 3 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, gap: 1.5 }}>
-          <EmailIcon sx={{ color: '#38bdf8', fontSize: 32 }} />
+          <EmailIcon sx={{ color: '#0284c7', fontSize: 32 }} />
           <Box>
-            <Typography variant="h5" sx={{ fontWeight: 800, color: '#f8fafc' }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, color: '#0f172a' }}>
               Configuración del Servicio de Correo Gmail
             </Typography>
-            <Typography variant="body2" sx={{ color: '#94a3b8' }}>
+            <Typography variant="body2" sx={{ color: '#64748b' }}>
               Establezca las credenciales remitentes de Gmail para el envío automático de reportes
             </Typography>
           </Box>
@@ -653,7 +653,7 @@ export default function AdminPanel() {
                 }}
                 sx={{
                   backgroundColor: 'rgba(56, 189, 248, 0.12)',
-                  color: '#38bdf8',
+                  color: '#0284c7',
                   border: '1px solid rgba(56, 189, 248, 0.3)',
                   fontWeight: 600,
                 }}
@@ -720,8 +720,8 @@ export default function AdminPanel() {
                     setExportEndDate('');
                   }}
                   sx={{
-                    color: '#94a3b8',
-                    borderColor: 'rgba(255, 255, 255, 0.2)',
+                    color: '#64748b',
+                    bordercolor: '#334155',
                     textTransform: 'none',
                     '&:hover': { borderColor: '#ef4444', color: '#ef4444' },
                   }}
@@ -739,7 +739,7 @@ export default function AdminPanel() {
         elevation={0}
         sx={{
           p: 3,
-          backgroundColor: '#0f172a',
+          backgroundcolor: '#0f172a',
           borderRadius: 3,
           border: '1px solid rgba(56, 189, 248, 0.25)',
           mb: 4,
@@ -760,31 +760,31 @@ export default function AdminPanel() {
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <SecurityIcon sx={{ color: '#10b981', fontSize: 30 }} />
             <Box>
-              <Typography variant="h6" sx={{ color: '#f8fafc', fontWeight: 700 }}>
+              <Typography variant="h6" sx={{ color: '#0f172a', fontWeight: 700 }}>
                 Centro de Seguridad, Respaldos y Protección Permanente de Datos
               </Typography>
-              <Typography variant="body2" sx={{ color: '#94a3b8' }}>
+              <Typography variant="body2" sx={{ color: '#64748b' }}>
                 Garantiza que la información jamás se pierda. Descarga copias de seguridad a tu PC o restaura registros en segundos.
               </Typography>
             </Box>
           </Box>
           <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
             <Chip label="🛡️ Redundancia Dual Activa" size="small" sx={{ backgroundColor: 'rgba(16, 185, 129, 0.15)', color: '#10b981', fontWeight: 600 }} />
-            <Chip label="💾 SQLite WAL + Espejo JSON" size="small" sx={{ backgroundColor: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', fontWeight: 600 }} />
+            <Chip label="En línea • Neon PostgreSQL" size="small" sx={{ backgroundColor: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', fontWeight: 700 }} />
             <Chip label="☁️ Render /var/data" size="small" sx={{ backgroundColor: 'rgba(168, 85, 247, 0.15)', color: '#c084fc', fontWeight: 600 }} />
           </Box>
         </Box>
 
-        <Divider sx={{ my: 2, borderColor: 'rgba(255, 255, 255, 0.08)' }} />
+        <Divider sx={{ my: 2, bordercolor: '#334155' }} />
 
         <Grid container spacing={2}>
           <Grid item xs={12} md={4}>
-            <Card sx={{ backgroundColor: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: 2 }}>
+            <Card sx={{ backgroundcolor: '#0f172a', border: '1px solid #e2e8f0', borderRadius: 2 }}>
               <CardContent>
-                <Typography variant="subtitle2" sx={{ color: '#38bdf8', fontWeight: 700, mb: 0.5 }}>
+                <Typography variant="subtitle2" sx={{ color: '#0284c7', fontWeight: 700, mb: 0.5 }}>
                   Respaldo Completo (.JSON)
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#94a3b8', display: 'block', mb: 2 }}>
+                <Typography variant="caption" sx={{ color: '#64748b', display: 'block', mb: 2 }}>
                   Descarga un archivo con todas las planillas, usuarios, materiales e historial.
                 </Typography>
                 <Button
@@ -814,12 +814,12 @@ export default function AdminPanel() {
           </Grid>
 
           <Grid item xs={12} md={4}>
-            <Card sx={{ backgroundColor: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: 2 }}>
+            <Card sx={{ backgroundcolor: '#0f172a', border: '1px solid #e2e8f0', borderRadius: 2 }}>
               <CardContent>
-                <Typography variant="subtitle2" sx={{ color: '#38bdf8', fontWeight: 700, mb: 0.5 }}>
+                <Typography variant="subtitle2" sx={{ color: '#0284c7', fontWeight: 700, mb: 0.5 }}>
                   Base de Datos Directa (.DB)
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#94a3b8', display: 'block', mb: 2 }}>
+                <Typography variant="caption" sx={{ color: '#64748b', display: 'block', mb: 2 }}>
                   Descarga el archivo físico SQLite lnet.db para guardarlo en una memoria o disco externo.
                 </Typography>
                 <Button
@@ -835,8 +835,8 @@ export default function AdminPanel() {
                     }
                   }}
                   sx={{
-                    borderColor: '#38bdf8',
-                    color: '#38bdf8',
+                    bordercolor: '#0284c7',
+                    color: '#0284c7',
                     fontWeight: 700,
                     textTransform: 'none',
                     '&:hover': { borderColor: '#0284c7', backgroundColor: 'rgba(56, 189, 248, 0.08)' },
@@ -849,12 +849,12 @@ export default function AdminPanel() {
           </Grid>
 
           <Grid item xs={12} md={4}>
-            <Card sx={{ backgroundColor: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: 2 }}>
+            <Card sx={{ backgroundcolor: '#0f172a', border: '1px solid #e2e8f0', borderRadius: 2 }}>
               <CardContent>
-                <Typography variant="subtitle2" sx={{ color: '#38bdf8', fontWeight: 700, mb: 0.5 }}>
+                <Typography variant="subtitle2" sx={{ color: '#0284c7', fontWeight: 700, mb: 0.5 }}>
                   Restaurar / Importar Respaldo
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#94a3b8', display: 'block', mb: 2 }}>
+                <Typography variant="caption" sx={{ color: '#64748b', display: 'block', mb: 2 }}>
                   Carga un respaldo previo. Incorpora planillas nuevas sin borrar nada de lo existente.
                 </Typography>
                 <Button
@@ -864,8 +864,8 @@ export default function AdminPanel() {
                   disabled={restoringBackup}
                   startIcon={restoringBackup ? <CircularProgress size={18} /> : <CloudUploadIcon />}
                   sx={{
-                    borderColor: 'rgba(255, 255, 255, 0.25)',
-                    color: '#f8fafc',
+                    bordercolor: '#334155',
+                    color: '#0f172a',
                     fontWeight: 700,
                     textTransform: 'none',
                     '&:hover': { borderColor: '#10b981', color: '#10b981' },
@@ -895,10 +895,10 @@ export default function AdminPanel() {
           }}
         >
           <Box sx={{ maxWidth: { xs: '100%', md: '75%' } }}>
-            <Typography variant="subtitle2" sx={{ color: '#f87171', fontWeight: 800, fontSize: '0.95rem' }}>
+            <Typography variant="subtitle2" sx={{ color: '#dc2626', fontWeight: 800, fontSize: '0.95rem' }}>
               Limpieza y Puesta a Punto (Vaciar Planillas de Prueba)
             </Typography>
-            <Typography variant="body2" sx={{ color: '#94a3b8', fontSize: '0.85rem' }}>
+            <Typography variant="body2" sx={{ color: '#64748b', fontSize: '0.85rem' }}>
               Elimina todas las planillas registradas (datos de prueba/falsos) para dejar el historial completamente en blanco y listo para las planillas reales de los técnicos en campo. Los usuarios, contraseñas y catálogo de materiales se mantendrán intactos.
             </Typography>
           </Box>
@@ -910,7 +910,7 @@ export default function AdminPanel() {
             startIcon={clearingRecords ? <CircularProgress size={16} color="inherit" /> : <DeleteIcon />}
             sx={{
               borderColor: '#ef4444',
-              color: '#f87171',
+              color: '#dc2626',
               fontWeight: 700,
               textTransform: 'none',
               px: 2.5,
@@ -932,10 +932,10 @@ export default function AdminPanel() {
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <SecurityIcon color="primary" sx={{ fontSize: 30 }} />
             <Box>
-              <Typography variant="h6" sx={{ fontWeight: 800, color: '#f8fafc' }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#0f172a' }}>
                 Bitácora de Auditoría (Registro de Actividad)
               </Typography>
-              <Typography variant="body2" sx={{ color: '#94a3b8' }}>
+              <Typography variant="body2" sx={{ color: '#64748b' }}>
                 Registra automáticamente cada acción realizada en el sistema y qué usuario la ejecutó
               </Typography>
             </Box>
@@ -974,7 +974,7 @@ export default function AdminPanel() {
           </Box>
         </Box>
 
-        <TableContainer sx={{ maxHeight: 420, borderRadius: 2, border: '1px solid rgba(255,255,255,0.08)' }}>
+        <TableContainer sx={{ maxHeight: 420, borderRadius: 2, border: '1px solid #e2e8f0' }}>
           <Table size="small" stickyHeader>
             <TableHead>
               <TableRow>
@@ -988,7 +988,7 @@ export default function AdminPanel() {
             <TableBody>
               {auditLogs.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} align="center" sx={{ py: 3, color: '#94a3b8' }}>
+                  <TableCell colSpan={5} align="center" sx={{ py: 3, color: '#64748b' }}>
                     {loadingAudit ? 'Cargando bitácora...' : 'Aún no hay eventos registrados en la bitácora.'}
                   </TableCell>
                 </TableRow>
@@ -1015,8 +1015,8 @@ export default function AdminPanel() {
                         sx={{ fontSize: '0.72rem', fontWeight: 700 }}
                       />
                     </TableCell>
-                    <TableCell sx={{ fontSize: '0.8rem', color: '#cbd5e1' }}>{log.details || '-'}</TableCell>
-                    <TableCell sx={{ fontSize: '0.75rem', color: '#94a3b8' }}>{log.ip_address || '-'}</TableCell>
+                    <TableCell sx={{ fontSize: '0.8rem', color: '#334155' }}>{log.details || '-'}</TableCell>
+                    <TableCell sx={{ fontSize: '0.75rem', color: '#64748b' }}>{log.ip_address || '-'}</TableCell>
                   </TableRow>
                 ))
               )}
