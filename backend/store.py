@@ -842,3 +842,82 @@ def get_inventory_movements(limit: int = 150) -> List[Dict[str, Any]]:
     rows = cursor.fetchall()
     conn.close()
     return [dict(r) for r in rows]
+
+
+# ==========================================
+# AUDITORÍA / BITÁCORA DEL SISTEMA
+# ==========================================
+
+def log_audit_event(
+    actor_username: str,
+    action: str,
+    entity_type: str = "",
+    entity_id: str = "",
+    details: str = "",
+    actor_name: str = "",
+    ip_address: str = "",
+) -> None:
+    """Registra una entrada inmutable en la tabla audit_logs (nunca interrumpe el flujo principal)."""
+    try:
+        ensure_data_dir()
+        conn = database.get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("""
+            INSERT INTO audit_logs (
+                id, actor_username, actor_name, action, entity_type,
+                entity_id, details, ip_address, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+        """, (
+            str(uuid.uuid4())[:12].upper(),
+            (actor_username or "sistema").strip(),
+            (actor_name or "").strip(),
+            action.strip(),
+            (entity_type or "").strip(),
+            str(entity_id or "").strip(),
+            (details or "").strip(),
+            (ip_address or "").strip(),
+            database.now_ve().strftime("%Y-%m-%d %H:%M:%S"),
+        ))
+        conn.commit()
+        conn.close()
+    except Exception as e:
+        print(f"Error registrando auditoría ({action}): {e}")
+
+
+def load_audit_logs(
+    limit: int = 200,
+    username: Optional[str] = None,
+    action: Optional[str] = None,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    """Retorna la bitácora de auditoría ordenada de la más reciente a la más antigua."""
+    ensure_data_dir()
+    conn = database.get_db_connection()
+    cursor = conn.cursor()
+    query = """
+        SELECT id, actor_username, actor_name, action, entity_type,
+               entity_id, details, ip_address, created_at
+        FROM audit_logs
+        WHERE 1=1
+    """
+    params = []
+    if username:
+        query += " AND lower(actor_username) = ?"
+        params.append(username.lower().strip())
+    if action:
+        query += " AND lower(action) = ?"
+        params.append(action.lower().strip())
+    if start_date:
+        query += " AND substr(created_at, 1, 10) >= ?"
+        params.append(start_date.strip())
+    if end_date:
+        query += " AND substr(created_at, 1, 10) <= ?"
+        params.append(end_date.strip())
+
+    query += " ORDER BY created_at DESC LIMIT ?;"
+    params.append(max(1, min(int(limit or 200), 1000)))
+    cursor.execute(query, tuple(params))
+    rows = cursor.fetchall()
+    conn.close()
+    return [dict(r) for r in rows]

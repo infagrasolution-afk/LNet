@@ -219,6 +219,21 @@ def init_db():
         );
     """)
 
+    # 8. Tabla de Auditoría (Bitácora de cada acción y quién la realizó)
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS audit_logs (
+            id TEXT PRIMARY KEY,
+            actor_username TEXT NOT NULL,
+            actor_name TEXT,
+            action TEXT NOT NULL,
+            entity_type TEXT,
+            entity_id TEXT,
+            details TEXT,
+            ip_address TEXT,
+            created_at TEXT NOT NULL
+        );
+    """)
+
     conn.commit()
     conn.close()
 

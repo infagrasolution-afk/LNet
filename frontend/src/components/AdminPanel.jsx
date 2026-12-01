@@ -65,6 +65,7 @@ import {
   downloadSqliteDatabase,
   restoreSystemBackup,
   clearAllRecords,
+  getAuditLogs,
 } from '../services/api';
 
 export default function AdminPanel() {
@@ -91,7 +92,28 @@ export default function AdminPanel() {
   const [sendingTestEmail, setSendingTestEmail] = useState(false);
   const [restoringBackup, setRestoringBackup] = useState(false);
 
+  // Audit Logs State
+  const [auditLogs, setAuditLogs] = useState([]);
+  const [loadingAudit, setLoadingAudit] = useState(false);
+  const [auditFilterUser, setAuditFilterUser] = useState('ALL');
+
   const [toast, setToast] = useState({ open: false, message: '', severity: 'success' });
+
+  const loadAuditLogsData = async (filterUser = auditFilterUser) => {
+    setLoadingAudit(true);
+    try {
+      const data = await getAuditLogs(150, filterUser);
+      setAuditLogs(data || []);
+    } catch (err) {
+      console.error('Error cargando auditoría:', err);
+    } finally {
+      setLoadingAudit(false);
+    }
+  };
+
+  useEffect(() => {
+    loadAuditLogsData('ALL');
+  }, []);
 
   const handleClearAllTestRecords = async () => {
     const confirm = window.confirm(
@@ -902,6 +924,105 @@ export default function AdminPanel() {
             {clearingRecords ? 'Limpiando base de datos...' : 'Vaciar Planillas de Prueba'}
           </Button>
         </Box>
+      </Paper>
+
+      {/* Section 5: Bitácora de Auditoría */}
+      <Paper elevation={3} sx={{ p: { xs: 2, sm: 4 }, mt: 4, borderRadius: { xs: 2, sm: 3 } }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2, mb: 2 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+            <SecurityIcon color="primary" sx={{ fontSize: 30 }} />
+            <Box>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#f8fafc' }}>
+                Bitácora de Auditoría (Registro de Actividad)
+              </Typography>
+              <Typography variant="body2" sx={{ color: '#94a3b8' }}>
+                Registra automáticamente cada acción realizada en el sistema y qué usuario la ejecutó
+              </Typography>
+            </Box>
+          </Box>
+
+          <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center', flexWrap: 'wrap' }}>
+            <FormControl size="small" sx={{ minWidth: 180 }}>
+              <InputLabel>Filtrar por Usuario</InputLabel>
+              <Select
+                value={auditFilterUser}
+                label="Filtrar por Usuario"
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setAuditFilterUser(val);
+                  loadAuditLogsData(val);
+                }}
+              >
+                <MenuItem value="ALL">Todos los usuarios</MenuItem>
+                {users.map((u) => (
+                  <MenuItem key={u.username} value={u.username}>
+                    {u.name} ({u.username})
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+
+            <Button
+              variant="outlined"
+              size="small"
+              onClick={() => loadAuditLogsData(auditFilterUser)}
+              disabled={loadingAudit}
+              sx={{ fontWeight: 700, textTransform: 'none' }}
+            >
+              {loadingAudit ? 'Cargando...' : 'Actualizar'}
+            </Button>
+          </Box>
+        </Box>
+
+        <TableContainer sx={{ maxHeight: 420, borderRadius: 2, border: '1px solid rgba(255,255,255,0.08)' }}>
+          <Table size="small" stickyHeader>
+            <TableHead>
+              <TableRow>
+                <TableCell sx={{ fontWeight: 700 }}>Fecha / Hora (VE)</TableCell>
+                <TableCell sx={{ fontWeight: 700 }}>Usuario</TableCell>
+                <TableCell sx={{ fontWeight: 700 }}>Acción</TableCell>
+                <TableCell sx={{ fontWeight: 700 }}>Detalle</TableCell>
+                <TableCell sx={{ fontWeight: 700 }}>IP</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {auditLogs.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={5} align="center" sx={{ py: 3, color: '#94a3b8' }}>
+                    {loadingAudit ? 'Cargando bitácora...' : 'Aún no hay eventos registrados en la bitácora.'}
+                  </TableCell>
+                </TableRow>
+              ) : (
+                auditLogs.map((log) => (
+                  <TableRow key={log.id} hover>
+                    <TableCell sx={{ whiteSpace: 'nowrap', fontSize: '0.8rem' }}>{log.created_at}</TableCell>
+                    <TableCell sx={{ fontWeight: 600, fontSize: '0.82rem' }}>
+                      {log.actor_username}
+                      {log.actor_name ? ` (${log.actor_name})` : ''}
+                    </TableCell>
+                    <TableCell>
+                      <Chip
+                        label={log.action}
+                        size="small"
+                        color={
+                          log.action.includes('DELETE') || log.action.includes('FALLIDO') || log.action.includes('BLOQUEADO')
+                            ? 'error'
+                            : log.action.includes('CREAR') || log.action.includes('LOGIN_EXITOSO')
+                            ? 'success'
+                            : 'info'
+                        }
+                        variant="outlined"
+                        sx={{ fontSize: '0.72rem', fontWeight: 700 }}
+                      />
+                    </TableCell>
+                    <TableCell sx={{ fontSize: '0.8rem', color: '#cbd5e1' }}>{log.details || '-'}</TableCell>
+                    <TableCell sx={{ fontSize: '0.75rem', color: '#94a3b8' }}>{log.ip_address || '-'}</TableCell>
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </TableContainer>
       </Paper>
 
       {/* Toast Notification */}

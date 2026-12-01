@@ -117,19 +117,69 @@ class MarkReadRequest(BaseModel):
 def startup_event():
     store.ensure_data_dir()
 
+
+def _extract_client_ip(request: Request) -> str:
+    xff = request.headers.get("x-forwarded-for", "")
+    if xff:
+        return xff.split(",")[0].strip()
+    return request.client.host if request.client else ""
+
+
+@app.middleware("http")
+async def audit_log_middleware(request: Request, call_next):
+    """Registra automáticamente todas las operaciones de escritura y exportaciones en audit_logs."""
+    response = await call_next(request)
+    try:
+        path = request.url.path
+        method = request.method.upper()
+        is_write = method in ("POST", "PUT", "DELETE") and path.startswith("/api/")
+        is_export = method == "GET" and (
+            "/export/" in path or "/backup/download" in path or path.endswith("/pdf")
+        )
+        # Login y creación de planilla se registran explícitamente con mayor detalle
+        skip_explicit = (method == "POST" and path in ("/api/auth/login", "/api/records"))
+        if (is_write or is_export) and not skip_explicit:
+            actor_username = "anonimo"
+            actor_name = ""
+            auth_header = request.headers.get("authorization", "")
+            if auth_header.lower().startswith("bearer "):
+                token = auth_header.split(" ", 1)[1].strip()
+                payload = auth.decode_access_token(token)
+                if payload:
+                    actor_username = payload.get("username") or "anonimo"
+                    actor_name = payload.get("name") or ""
+
+            qs = f"?{request.url.query}" if request.url.query else ""
+            store.log_audit_event(
+                actor_username=actor_username,
+                actor_name=actor_name,
+                action=f"{method} {path}",
+                entity_type="api",
+                entity_id="",
+                details=f"HTTP {response.status_code} | {path}{qs}",
+                ip_address=_extract_client_ip(request),
+            )
+    except Exception as audit_err:
+        logger.error(f"Error en middleware de auditoría: {audit_err}")
+    return response
+
+
 # ==========================================
 # AUTH ENDPOINTS
 # ==========================================
 
 @app.post("/api/auth/login")
-def login(req: LoginRequest):
+def login(req: LoginRequest, request: Request):
+    client_ip = _extract_client_ip(request)
     username_clean = req.username.strip().lower()
     user = store.get_user_by_username(username_clean)
     if not user:
+        store.log_audit_event(username_clean or "desconocido", "LOGIN_FALLIDO", "auth", username_clean, "Usuario no encontrado", ip_address=client_ip)
         raise HTTPException(status_code=401, detail="Usuario o contraseña incorrectos.")
         
     is_valid, needs_migration = auth.verify_and_check_migration(req.password, user["password"])
     if not is_valid:
+        store.log_audit_event(username_clean, "LOGIN_FALLIDO", "auth", username_clean, "Contraseña incorrecta", actor_name=user.get("name", ""), ip_address=client_ip)
         raise HTTPException(status_code=401, detail="Usuario o contraseña incorrectos.")
         
     # Auto-migración transparente y no disruptiva de contraseñas de texto plano a bcrypt
@@ -142,6 +192,7 @@ def login(req: LoginRequest):
             logger.error(f"Error al migrar contraseña para {user['username']}: {e}")
 
     if user.get("status") == "bloqueado":
+        store.log_audit_event(username_clean, "LOGIN_BLOQUEADO", "auth", username_clean, "Intento de acceso con usuario bloqueado", actor_name=user.get("name", ""), ip_address=client_ip)
         raise HTTPException(
             status_code=403, 
             detail="Usuario bloqueado. Contacte al administrador del sistema."
@@ -155,6 +206,16 @@ def login(req: LoginRequest):
         "role": user["role"]
     }
     access_token = auth.create_access_token(token_payload)
+
+    store.log_audit_event(
+        actor_username=user["username"],
+        actor_name=user.get("name", ""),
+        action="LOGIN_EXITOSO",
+        entity_type="auth",
+        entity_id=user["id"],
+        details=f"Inicio de sesión exitoso (rol: {user.get('role')})",
+        ip_address=client_ip,
+    )
 
     return {
         "message": "Inicio de sesión exitoso",
@@ -1050,6 +1111,14 @@ async def create_record(request: Request):
 
     # Save to SQLite database
     store.add_record(record_data)
+    store.log_audit_event(
+        actor_username=created_by or "sistema",
+        action="CREAR_PLANILLA",
+        entity_type="record",
+        entity_id=record_id,
+        details=f"Solicitud #{solicitud_num} | Cliente: {client_name} | Adjuntos: {len(saved_attachments)}",
+        ip_address=_extract_client_ip(request),
+    )
 
     # Automatically deduct materials from centralized inventory
     deducted = store.deduct_inventory_for_record(activities, solicitud_num, created_by)
@@ -1180,6 +1249,34 @@ def clear_all_test_records():
     """Elimina todas las planillas de prueba de la base de datos y vacía records.json."""
     count = store.clear_all_records()
     return {"message": f"Se eliminaron {count} planillas con éxito. El sistema ha quedado listo para planillas reales.", "deleted_count": count}
+
+
+# ==========================================
+# AUDITORÍA / BITÁCORA ENDPOINT (SOLO LINFANTE Y LBETANCOURT)
+# ==========================================
+
+@app.get("/api/audit-logs")
+def get_audit_logs(
+    limit: int = 200,
+    username: Optional[str] = None,
+    action: Optional[str] = None,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+    current_user: dict = Depends(auth.get_current_user),
+):
+    """Retorna la bitácora de auditoría del sistema. Solo accesible para linfante y lbetancourt."""
+    if not _is_privileged_viewer(current_user):
+        raise HTTPException(
+            status_code=403,
+            detail="Acceso denegado. Solo linfante y lbetancourt pueden consultar la bitácora de auditoría."
+        )
+    return store.load_audit_logs(
+        limit=limit,
+        username=username,
+        action=action,
+        start_date=start_date,
+        end_date=end_date,
+    )
 
 # ==========================================
 # MOUNT REACT FRONTEND STATIC FILES

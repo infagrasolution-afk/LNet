@@ -620,3 +620,14 @@ export async function restoreSystemBackup(backupJsonData) {
   return data;
 }
 
+export async function getAuditLogs(limit = 150, username = null) {
+  const params = new URLSearchParams();
+  if (limit) params.append('limit', String(limit));
+  if (username && username !== 'ALL') params.append('username', username);
+  const res = await authFetch(`${API_BASE}/audit-logs?${params.toString()}`);
+  if (!res.ok) {
+    throw new Error('Error al cargar bitácora de auditoría');
+  }
+  return await res.json();
+}
+
