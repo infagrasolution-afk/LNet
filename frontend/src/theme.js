@@ -2,70 +2,64 @@ import { createTheme } from '@mui/material/styles';
 
 const theme = createTheme({
   palette: {
-    mode: 'light',
+    mode: 'dark',
     primary: {
-      main: '#0284c7', // Telecom Sky Blue
-      dark: '#0369a1',
-      light: '#38bdf8',
-      contrastText: '#ffffff',
+      main: '#38bdf8', // Crisp Sky Blue
+      dark: '#0284c7',
+      light: '#7dd3fc',
+      contrastText: '#0f172a',
     },
     secondary: {
-      main: '#4f46e5', // Clean Indigo
-      dark: '#4338ca',
-      light: '#818cf8',
+      main: '#818cf8', // Soft Indigo
+      dark: '#4f46e5',
+      light: '#a5b4fc',
       contrastText: '#ffffff',
     },
     success: {
-      main: '#10b981', // Emerald
+      main: '#10b981',
       light: '#34d399',
-      dark: '#047857',
-      contrastText: '#ffffff',
+      dark: '#059669',
     },
     warning: {
-      main: '#f59e0b', // Amber
-      dark: '#b45309',
+      main: '#f59e0b',
     },
     error: {
-      main: '#ef4444', // Red
-      dark: '#dc2626',
+      main: '#ef4444',
     },
     info: {
-      main: '#0284c7',
+      main: '#38bdf8',
     },
     background: {
-      default: '#f1f5f9', // Soft cool slate canvas
-      paper: '#ffffff',   // Crisp white card surface
+      default: '#1a2335', // Soft Twilight Slate (lighter than #070b14)
+      paper: '#233044',   // Elevated Steel-Slate card surface
     },
     text: {
-      primary: '#0f172a',   // Deep slate for sharp readability
-      secondary: '#475569', // Balanced muted slate
+      primary: '#f8fafc',
+      secondary: '#cbd5e1',
     },
-    divider: '#e2e8f0',
+    divider: 'rgba(148, 163, 184, 0.2)',
   },
   typography: {
-    fontFamily: '"Outfit", "Inter", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif',
+    fontFamily: '"Outfit", "Inter", "Roboto", sans-serif',
     h4: {
       fontWeight: 700,
       letterSpacing: '-0.4px',
-      color: '#0f172a',
     },
     h5: {
       fontWeight: 700,
       letterSpacing: '-0.3px',
-      color: '#0f172a',
     },
     h6: {
       fontWeight: 600,
-      letterSpacing: '-0.1px',
-      color: '#0f172a',
+      letterSpacing: '0.1px',
     },
     subtitle1: {
       fontWeight: 500,
-      color: '#475569',
+      color: '#cbd5e1',
     },
   },
   shape: {
-    borderRadius: 12,
+    borderRadius: 14,
   },
   components: {
     MuiCssBaseline: {
@@ -75,17 +69,18 @@ const theme = createTheme({
           WebkitTapHighlightColor: 'transparent',
         },
         body: {
-          backgroundColor: '#f1f5f9',
-          color: '#0f172a',
+          backgroundColor: '#1a2335',
+          color: '#f8fafc',
           overflowX: 'hidden',
-          scrollbarColor: '#cbd5e1 #f1f5f9',
+          scrollbarColor: '#3b4d68 #1a2335',
           '&::-webkit-scrollbar, & *::-webkit-scrollbar': {
-            width: 7,
-            height: 7,
+            width: 8,
+            height: 8,
           },
           '&::-webkit-scrollbar-thumb, & *::-webkit-scrollbar-thumb': {
             borderRadius: 8,
-            backgroundColor: '#cbd5e1',
+            backgroundColor: '#3b4d68',
+            border: '2px solid #1a2335',
           },
         },
       },
@@ -94,10 +89,10 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundImage: 'none',
-          backgroundColor: '#ffffff',
-          border: '1px solid #e2e8f0',
-          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04)',
-          borderRadius: 16,
+          backgroundColor: '#233044',
+          border: '1px solid rgba(148, 163, 184, 0.2)',
+          boxShadow: '0 8px 24px rgba(15, 23, 42, 0.28)',
+          borderRadius: 18,
         },
       },
     },
@@ -105,9 +100,8 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundImage: 'none',
-          backgroundColor: '#ffffff',
-          border: '1px solid #e2e8f0',
-          boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
+          backgroundColor: '#29384e',
+          border: '1px solid rgba(148, 163, 184, 0.2)',
           borderRadius: 14,
         },
       },
@@ -122,15 +116,16 @@ const theme = createTheme({
           boxShadow: 'none',
           transition: 'all 0.2s ease',
           '&:hover': {
-            boxShadow: '0 4px 12px rgba(2, 132, 199, 0.18)',
+            boxShadow: '0 4px 16px rgba(56, 189, 248, 0.22)',
+            transform: 'translateY(-1px)',
           },
         },
         containedPrimary: {
-          backgroundColor: '#0284c7',
+          background: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)',
           color: '#ffffff',
-          fontWeight: 600,
+          fontWeight: 700,
           '&:hover': {
-            backgroundColor: '#0369a1',
+            background: 'linear-gradient(135deg, #0369a1 0%, #0284c7 100%)',
           },
         },
       },
@@ -138,16 +133,16 @@ const theme = createTheme({
     MuiTableCell: {
       styleOverrides: {
         root: {
-          borderBottom: '1px solid #e2e8f0',
-          color: '#1e293b',
+          borderBottom: '1px solid rgba(148, 163, 184, 0.14)',
+          color: '#e2e8f0',
         },
         head: {
           fontWeight: 700,
-          color: '#475569',
-          backgroundColor: '#f8fafc',
+          color: '#cbd5e1',
+          backgroundColor: '#1e2a3c',
           textTransform: 'uppercase',
-          fontSize: '0.72rem',
-          letterSpacing: '0.6px',
+          fontSize: '0.73rem',
+          letterSpacing: '0.7px',
         },
       },
     },
@@ -156,16 +151,15 @@ const theme = createTheme({
         root: {
           '& .MuiOutlinedInput-root': {
             borderRadius: 10,
-            backgroundColor: '#ffffff',
+            backgroundColor: '#2b3a52',
             '& fieldset': {
-              borderColor: '#cbd5e1',
+              borderColor: 'rgba(148, 163, 184, 0.28)',
             },
             '&:hover fieldset': {
-              borderColor: '#0284c7',
+              borderColor: 'rgba(56, 189, 248, 0.6)',
             },
             '&.Mui-focused fieldset': {
-              borderColor: '#0284c7',
-              borderWidth: 2,
+              borderColor: '#38bdf8',
             },
           },
         },

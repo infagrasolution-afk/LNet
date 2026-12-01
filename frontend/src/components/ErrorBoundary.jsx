@@ -33,16 +33,16 @@ export default class ErrorBoundary extends React.Component {
               maxWidth: 550,
               width: '100%',
               borderRadius: 3,
-              backgroundcolor: '#0f172a',
+              backgroundColor: '#0f172a',
               border: '1px solid rgba(239, 68, 68, 0.4)',
               textAlign: 'center',
             }}
           >
             <ErrorOutlineIcon sx={{ fontSize: 52, color: '#ef4444', mb: 1.5 }} />
-            <Typography variant="h6" sx={{ color: '#0f172a', fontWeight: 800, mb: 1 }}>
+            <Typography variant="h6" sx={{ color: '#f8fafc', fontWeight: 800, mb: 1 }}>
               Ocurrió un inconveniente al cargar esta sección
             </Typography>
-            <Typography variant="body2" sx={{ color: '#64748b', mb: 3 }}>
+            <Typography variant="body2" sx={{ color: '#94a3b8', mb: 3 }}>
               {this.state.error?.message || 'Error inesperado en la interfaz.'}
             </Typography>
             <Button

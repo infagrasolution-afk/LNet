@@ -171,11 +171,11 @@ export default function Login({ onLoginSuccess, sessionMessage }) {
           maxWidth: 420,
           p: { xs: 3, sm: 4.5 },
           borderRadius: 4,
-          backgroundColor: 'rgba(255, 255, 255, 0.90)',
+          backgroundColor: 'rgba(26, 35, 53, 0.82)',
           backdropFilter: 'blur(18px)',
           WebkitBackdropFilter: 'blur(18px)',
-          border: '1px solid rgba(255, 255, 255, 0.65)',
-          boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.55)',
+          border: '1px solid rgba(148, 163, 184, 0.28)',
+          boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.6)',
         }}
       >
         <Box sx={{ textAlign: 'center', mb: 3 }}>
@@ -186,19 +186,19 @@ export default function Login({ onLoginSuccess, sessionMessage }) {
               mx: 'auto',
               mb: 1.5,
               borderRadius: 3,
-              background: 'linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%)',
+              background: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 10px 24px -6px rgba(2, 132, 199, 0.55)',
+              boxShadow: '0 10px 24px -6px rgba(56, 189, 248, 0.5)',
             }}
           >
             <HubIcon sx={{ color: '#ffffff', fontSize: 28 }} />
           </Box>
-          <Typography variant="h5" sx={{ fontWeight: 800, color: '#0f172a', letterSpacing: '-0.4px' }}>
-            L<span style={{ color: '#0284c7' }}>Net</span> Operaciones
+          <Typography variant="h5" sx={{ fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.4px' }}>
+            L<span style={{ color: '#38bdf8' }}>Net</span> Operaciones
           </Typography>
-          <Typography variant="body2" sx={{ color: '#475569', mt: 0.4 }}>
+          <Typography variant="body2" sx={{ color: '#cbd5e1', mt: 0.4 }}>
             Control de instalaciones y fibra óptica
           </Typography>
         </Box>
@@ -272,7 +272,7 @@ export default function Login({ onLoginSuccess, sessionMessage }) {
                 color="primary"
               />
             }
-            label={<Typography variant="body2" sx={{ color: '#334155', fontWeight: 500 }}>Recordar mis credenciales</Typography>}
+            label={<Typography variant="body2" sx={{ color: '#cbd5e1', fontWeight: 500 }}>Recordar mis credenciales</Typography>}
             sx={{ mb: 2.5 }}
           />
 

@@ -165,8 +165,8 @@ export default function App() {
           minHeight: '100vh',
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: '#f1f5f9',
-          backgroundImage: 'radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.06) 0%, rgba(241, 245, 249, 0) 60%)',
+          backgroundColor: '#1a2335',
+          backgroundImage: 'radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12) 0%, rgba(26, 35, 53, 0) 65%)',
           overflowX: 'hidden',
         }}
       >

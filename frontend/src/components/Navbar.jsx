@@ -205,17 +205,17 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
       {/* Floating Dark Pill Navbar matching the reference design */}
       <Box
         sx={{
-          backgroundColor: 'rgba(255, 255, 255, 0.94)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          border: '1px solid #e2e8f0',
-          borderRadius: '18px',
-          px: { xs: 1.75, sm: 3 },
-          py: 1.1,
+          backgroundColor: 'rgba(35, 48, 68, 0.92)',
+          backdropFilter: 'blur(18px)',
+          WebkitBackdropFilter: 'blur(18px)',
+          border: '1px solid rgba(148, 163, 184, 0.22)',
+          borderRadius: '20px',
+          px: { xs: 2, sm: 3 },
+          py: 1.15,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          boxShadow: '0 4px 16px rgba(15, 23, 42, 0.06)',
+          boxShadow: '0 8px 24px rgba(15, 23, 42, 0.28)',
         }}
       >
         {/* Left: Brand Logo */}
@@ -224,7 +224,7 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
             <IconButton
               edge="start"
               onClick={() => setDrawerOpen(true)}
-              sx={{ color: '#64748b', p: 0.5, mr: 0.5 }}
+              sx={{ color: '#94a3b8', p: 0.5, mr: 0.5 }}
             >
               <MenuIcon />
             </IconButton>
@@ -258,11 +258,11 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
               sx={{
                 fontWeight: 800,
                 letterSpacing: 0.8,
-                color: '#0f172a',
+                color: '#ffffff',
                 fontFamily: '"Outfit", "Roboto", sans-serif',
               }}
             >
-              L<span style={{ color: '#0284c7' }}>Net</span>
+              L<span style={{ color: '#38bdf8' }}>Net</span>
             </Typography>
           </Box>
         </Box>
@@ -274,10 +274,10 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
               display: 'flex',
               alignItems: 'center',
               gap: 1,
-              backgroundColor: 'rgba(255, 255, 255, 0.96)',
+              backgroundColor: 'rgba(7, 11, 20, 0.65)',
               p: 0.6,
               borderRadius: '20px',
-              border: '1px solid #e2e8f0',
+              border: '1px solid rgba(255, 255, 255, 0.05)',
             }}
           >
             {navItems.map((item) => {
@@ -290,17 +290,17 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
                   sx={{
                     px: 2.2,
                     py: 0.8,
-                    borderRadius: '14px',
+                    borderRadius: '16px',
                     fontSize: '0.875rem',
                     fontWeight: isActive ? 700 : 500,
-                    color: isActive ? '#0284c7' : '#475569',
-                    backgroundColor: isActive ? '#e0f2fe' : 'transparent',
-                    border: isActive ? '1px solid #bae6fd' : '1px solid transparent',
-                    boxShadow: 'none',
+                    color: isActive ? '#ffffff' : '#94a3b8',
+                    backgroundColor: isActive ? 'rgba(56, 189, 248, 0.18)' : 'transparent',
+                    border: isActive ? '1px solid rgba(56, 189, 248, 0.4)' : '1px solid transparent',
+                    boxShadow: isActive ? '0 4px 15px rgba(56, 189, 248, 0.2)' : 'none',
                     transition: 'all 0.2s ease',
                     '&:hover': {
-                      backgroundColor: isActive ? '#bae6fd' : '#f1f5f9',
-                      color: '#0f172a',
+                      backgroundColor: isActive ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.05)',
+                      color: '#ffffff',
                     },
                   }}
                 >
@@ -321,7 +321,7 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
                 sx={{
                   color: unreadCount > 0 ? '#38bdf8' : '#94a3b8',
                   backgroundColor: unreadCount > 0 ? 'rgba(56, 189, 248, 0.15)' : 'rgba(255, 255, 255, 0.04)',
-                  border: unreadCount > 0 ? '1px solid rgba(56, 189, 248, 0.4)' : '1px solid #e2e8f0',
+                  border: unreadCount > 0 ? '1px solid rgba(56, 189, 248, 0.4)' : '1px solid rgba(255, 255, 255, 0.08)',
                   p: 0.9,
                   transition: 'all 0.2s',
                   '&:hover': {
@@ -361,8 +361,8 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
               px: { xs: 1, sm: 1.8 },
               py: 0.6,
               borderRadius: '20px',
-              backgroundcolor: '#0f172a',
-              border: '1px solid #e2e8f0',
+              backgroundColor: 'rgba(255, 255, 255, 0.04)',
+              border: '1px solid rgba(255, 255, 255, 0.07)',
             }}
           >
             <Avatar
@@ -373,7 +373,7 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
                 fontWeight: 700,
                 backgroundColor: '#0284c7',
                 color: '#ffffff',
-                border: '1px solid #e2e8f0',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
               }}
             >
               {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U'}
@@ -381,10 +381,10 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
 
             {!isMobile && (
               <Box>
-                <Typography variant="body2" sx={{ fontWeight: 600, color: '#0f172a', lineHeight: 1.2 }}>
+                <Typography variant="body2" sx={{ fontWeight: 600, color: '#f8fafc', lineHeight: 1.2 }}>
                   {currentUser.name}
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#0284c7', fontSize: '0.7rem', fontWeight: 600 }}>
+                <Typography variant="caption" sx={{ color: '#38bdf8', fontSize: '0.7rem', fontWeight: 600 }}>
                   {currentUser.role === 'admin' ? 'Administrador' : 'Técnico'}
                 </Typography>
               </Box>
@@ -396,7 +396,7 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
               onClick={onLogout}
               size="small"
               sx={{
-                color: '#64748b',
+                color: '#94a3b8',
                 backgroundColor: 'rgba(239, 68, 68, 0.1)',
                 border: '1px solid rgba(239, 68, 68, 0.2)',
                 p: 0.8,
@@ -425,19 +425,19 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
             mt: 1.5,
             width: { xs: 320, sm: 380 },
             maxHeight: 450,
-            backgroundColor: '#ffffff',
-            border: '1px solid #e2e8f0',
+            backgroundColor: '#0f172a',
+            border: '1px solid rgba(255, 255, 255, 0.12)',
             borderRadius: 3,
-            boxShadow: '0 12px 32px rgba(15, 23, 42, 0.12)',
-            color: '#0f172a',
+            boxShadow: '0 20px 40px rgba(0,0,0,0.6)',
+            color: '#ffffff',
             overflow: 'hidden',
           },
         }}
       >
-        <Box sx={{ p: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', backgroundcolor: '#0f172a' }}>
+        <Box sx={{ p: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', backgroundColor: 'rgba(15, 23, 42, 0.95)' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <NotificationsIcon sx={{ color: '#0284c7', fontSize: 20 }} />
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#0f172a' }}>
+            <NotificationsIcon sx={{ color: '#38bdf8', fontSize: 20 }} />
+            <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#f8fafc' }}>
               Notificaciones de Técnicos
             </Typography>
           </Box>
@@ -446,7 +446,7 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
               size="small"
               startIcon={<DoneAllIcon sx={{ fontSize: 14 }} />}
               onClick={handleMarkAllRead}
-              sx={{ color: '#0284c7', fontSize: '0.75rem', textTransform: 'none', p: 0.5 }}
+              sx={{ color: '#38bdf8', fontSize: '0.75rem', textTransform: 'none', p: 0.5 }}
             >
               Marcar leídas
             </Button>
@@ -475,7 +475,7 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
                     cursor: 'pointer',
                     borderRadius: 2,
                     backgroundColor: isRead ? 'rgba(255, 255, 255, 0.02)' : 'rgba(56, 189, 248, 0.08)',
-                    border: isRead ? '1px solid #e2e8f0' : '1px solid rgba(56, 189, 248, 0.3)',
+                    border: isRead ? '1px solid rgba(255, 255, 255, 0.04)' : '1px solid rgba(56, 189, 248, 0.3)',
                     transition: 'all 0.2s',
                     '&:hover': {
                       backgroundColor: 'rgba(56, 189, 248, 0.15)',
@@ -502,14 +502,14 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
 
                     <Box sx={{ flex: 1 }}>
                       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#0f172a', fontSize: '0.85rem' }}>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.85rem' }}>
                           {item.title}
                         </Typography>
                         {!isRead && (
-                          <Box sx={{ width: 8, height: 8, borderRadius: '50%', backgroundcolor: '#0284c7' }} />
+                          <Box sx={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#38bdf8' }} />
                         )}
                       </Box>
-                      <Typography variant="body2" sx={{ color: '#334155', fontSize: '0.8rem', mt: 0.3 }}>
+                      <Typography variant="body2" sx={{ color: '#cbd5e1', fontSize: '0.8rem', mt: 0.3 }}>
                         {item.message}
                       </Typography>
                       <Typography variant="caption" sx={{ color: '#64748b', display: 'block', mt: 0.5, fontSize: '0.7rem' }}>
@@ -531,8 +531,8 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
         maxWidth="xs"
         PaperProps={{
           sx: {
-            backgroundColor: '#ffffff',
-            color: '#0f172a',
+            backgroundColor: '#0f172a',
+            color: '#ffffff',
             borderRadius: 3,
             border: '1px solid rgba(56, 189, 248, 0.3)',
             p: 1,
@@ -540,21 +540,21 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
         }}
       >
         <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1.5, pb: 1 }}>
-          <NotificationsActiveIcon sx={{ color: '#0284c7', fontSize: 28 }} />
-          <Typography variant="h6" sx={{ fontWeight: 800, color: '#0f172a', fontSize: '1.1rem' }}>
+          <NotificationsActiveIcon sx={{ color: '#38bdf8', fontSize: 28 }} />
+          <Typography variant="h6" sx={{ fontWeight: 800, color: '#f8fafc', fontSize: '1.1rem' }}>
             Activar Notificaciones
           </Typography>
         </DialogTitle>
         <DialogContent sx={{ py: 1 }}>
-          <Typography variant="body2" sx={{ color: '#334155', lineHeight: 1.6 }}>
+          <Typography variant="body2" sx={{ color: '#cbd5e1', lineHeight: 1.6 }}>
             ¿Deseas activar las notificaciones en este dispositivo (móvil o PC)?
           </Typography>
-          <Typography variant="caption" sx={{ color: '#64748b', display: 'block', mt: 1 }}>
+          <Typography variant="caption" sx={{ color: '#94a3b8', display: 'block', mt: 1 }}>
             Recibirás una alerta instantánea cada vez que los técnicos en la calle carguen una nueva planilla o fotos de evidencias.
           </Typography>
         </DialogContent>
         <DialogActions sx={{ p: 2 }}>
-          <Button onClick={() => setPermissionModalOpen(false)} sx={{ color: '#64748b' }}>
+          <Button onClick={() => setPermissionModalOpen(false)} sx={{ color: '#94a3b8' }}>
             Más tarde
           </Button>
           <Button
@@ -582,7 +582,7 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
       >
         <Alert
           severity="info"
-          icon={<NotificationsActiveIcon sx={{ color: '#0284c7' }} />}
+          icon={<NotificationsActiveIcon sx={{ color: '#38bdf8' }} />}
           action={
             <Button
               color="inherit"
@@ -591,24 +591,24 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
                 setLiveToast({ ...liveToast, open: false });
                 setActiveTab('history');
               }}
-              sx={{ fontWeight: 700, color: '#0284c7' }}
+              sx={{ fontWeight: 700, color: '#38bdf8' }}
             >
               Ver
             </Button>
           }
           sx={{
-            backgroundcolor: '#0f172a',
-            color: '#0f172a',
+            backgroundColor: 'rgba(15, 23, 42, 0.95)',
+            color: '#f8fafc',
             border: '1px solid #38bdf8',
             boxShadow: '0 10px 30px rgba(0,0,0,0.7)',
             backdropFilter: 'blur(12px)',
             borderRadius: 2.5,
           }}
         >
-          <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#0284c7' }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#38bdf8' }}>
             {liveToast.title}
           </Typography>
-          <Typography variant="body2" sx={{ fontSize: '0.8rem', color: '#1e293b' }}>
+          <Typography variant="body2" sx={{ fontSize: '0.8rem', color: '#e2e8f0' }}>
             {liveToast.message}
           </Typography>
         </Alert>
@@ -621,8 +621,8 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
         onClose={() => setDrawerOpen(false)}
         PaperProps={{
           sx: {
-            backgroundColor: '#ffffff',
-            borderRight: '1px solid #e2e8f0',
+            backgroundColor: '#0f172a',
+            borderRight: '1px solid rgba(255, 255, 255, 0.08)',
             width: 270,
           },
         }}
@@ -631,15 +631,15 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, pb: 2 }}>
             <img src="/favicon.svg" alt="LNet Logo" style={{ width: 28, height: 28 }} />
             <Box>
-              <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#0f172a' }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#ffffff' }}>
                 Sistema LNet
               </Typography>
-              <Typography variant="caption" sx={{ color: '#64748b' }}>
+              <Typography variant="caption" sx={{ color: '#94a3b8' }}>
                 {currentUser.name} ({currentUser.role === 'admin' ? 'Admin' : 'Técnico'})
               </Typography>
             </Box>
           </Box>
-          <Divider sx={{ bordercolor: '#334155', mb: 2 }} />
+          <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.08)', mb: 2 }} />
 
           <List sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
             {navItems.map((item) => {
@@ -653,7 +653,7 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
                       borderRadius: 2,
                       backgroundColor: isActive ? 'rgba(56, 189, 248, 0.15)' : 'transparent',
                       color: isActive ? '#38bdf8' : '#cbd5e1',
-                      '&:hover': { backgroundcolor: '#0f172a' },
+                      '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.05)' },
                     }}
                   >
                     <ListItemIcon sx={{ color: isActive ? '#38bdf8' : '#94a3b8', minWidth: 36 }}>
@@ -666,7 +666,7 @@ export default function Navbar({ currentUser, activeTab, setActiveTab, onLogout 
             })}
           </List>
 
-          <Divider sx={{ bordercolor: '#334155', my: 2 }} />
+          <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.08)', my: 2 }} />
 
           <Button
             fullWidth

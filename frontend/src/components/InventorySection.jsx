@@ -227,13 +227,13 @@ export default function InventorySection({ currentUser }) {
               border: '1px solid rgba(56, 189, 248, 0.3)',
             }}
           >
-            <InventoryIcon sx={{ color: '#0284c7', fontSize: 28 }} />
+            <InventoryIcon sx={{ color: '#38bdf8', fontSize: 28 }} />
           </Box>
           <Box>
-            <Typography variant="h5" sx={{ fontWeight: 800, color: '#0f172a' }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, color: '#f8fafc' }}>
               Inventario Central de Materiales
             </Typography>
-            <Typography variant="body2" sx={{ color: '#64748b' }}>
+            <Typography variant="body2" sx={{ color: '#94a3b8' }}>
               Control global de stock con deducción automática en cada planilla de técnicos
             </Typography>
           </Box>
@@ -271,13 +271,13 @@ export default function InventorySection({ currentUser }) {
             variant="outlined"
             startIcon={<PostAddIcon />}
             onClick={() => setOpenNewItemModal(true)}
-            sx={{ borderRadius: 2, bordercolor: '#334155', color: '#0f172a' }}
+            sx={{ borderRadius: 2, borderColor: 'rgba(255, 255, 255, 0.2)', color: '#f8fafc' }}
           >
             Nuevo Material
           </Button>
 
           <Tooltip title="Actualizar datos">
-            <IconButton onClick={loadData} sx={{ color: '#64748b', border: '1px solid #e2e8f0' }}>
+            <IconButton onClick={loadData} sx={{ color: '#94a3b8', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
               <RefreshIcon />
             </IconButton>
           </Tooltip>
@@ -287,15 +287,15 @@ export default function InventorySection({ currentUser }) {
       {/* KPI Cards */}
       <Grid container spacing={2.5} sx={{ mb: 4 }}>
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ backgroundcolor: '#0f172a', border: '1px solid #e2e8f0', borderRadius: 3 }}>
+          <Card sx={{ backgroundColor: 'rgba(15, 23, 42, 0.65)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: 3 }}>
             <CardContent sx={{ p: 2.5 }}>
-              <Typography variant="caption" sx={{ color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>
+              <Typography variant="caption" sx={{ color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>
                 Total Materiales
               </Typography>
-              <Typography variant="h4" sx={{ fontWeight: 800, color: '#0f172a', mt: 0.5 }}>
+              <Typography variant="h4" sx={{ fontWeight: 800, color: '#f8fafc', mt: 0.5 }}>
                 {totalItems}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#0284c7' }}>
+              <Typography variant="caption" sx={{ color: '#38bdf8' }}>
                 Catálogo general de insumos
               </Typography>
             </CardContent>
@@ -303,7 +303,7 @@ export default function InventorySection({ currentUser }) {
         </Grid>
 
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ backgroundcolor: '#0f172a', border: '1px solid rgba(16, 185, 129, 0.2)', borderRadius: 3 }}>
+          <Card sx={{ backgroundColor: 'rgba(15, 23, 42, 0.65)', border: '1px solid rgba(16, 185, 129, 0.2)', borderRadius: 3 }}>
             <CardContent sx={{ p: 2.5 }}>
               <Typography variant="caption" sx={{ color: '#10b981', fontWeight: 600, textTransform: 'uppercase' }}>
                 Stock Óptimo
@@ -311,7 +311,7 @@ export default function InventorySection({ currentUser }) {
               <Typography variant="h4" sx={{ fontWeight: 800, color: '#10b981', mt: 0.5 }}>
                 {optimalItems}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#64748b' }}>
+              <Typography variant="caption" sx={{ color: '#94a3b8' }}>
                 Con existencias suficientes
               </Typography>
             </CardContent>
@@ -319,7 +319,7 @@ export default function InventorySection({ currentUser }) {
         </Grid>
 
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ backgroundcolor: '#0f172a', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: 3 }}>
+          <Card sx={{ backgroundColor: 'rgba(15, 23, 42, 0.65)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: 3 }}>
             <CardContent sx={{ p: 2.5 }}>
               <Typography variant="caption" sx={{ color: '#f59e0b', fontWeight: 600, textTransform: 'uppercase' }}>
                 Stock Bajo
@@ -327,7 +327,7 @@ export default function InventorySection({ currentUser }) {
               <Typography variant="h4" sx={{ fontWeight: 800, color: '#f59e0b', mt: 0.5 }}>
                 {lowStockItems}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#64748b' }}>
+              <Typography variant="caption" sx={{ color: '#94a3b8' }}>
                 Por debajo del mínimo
               </Typography>
             </CardContent>
@@ -335,7 +335,7 @@ export default function InventorySection({ currentUser }) {
         </Grid>
 
         <Grid item xs={12} sm={6} md={3}>
-          <Card sx={{ backgroundcolor: '#0f172a', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: 3 }}>
+          <Card sx={{ backgroundColor: 'rgba(15, 23, 42, 0.65)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: 3 }}>
             <CardContent sx={{ p: 2.5 }}>
               <Typography variant="caption" sx={{ color: '#ef4444', fontWeight: 600, textTransform: 'uppercase' }}>
                 Agotados
@@ -343,7 +343,7 @@ export default function InventorySection({ currentUser }) {
               <Typography variant="h4" sx={{ fontWeight: 800, color: '#ef4444', mt: 0.5 }}>
                 {outOfStockItems}
               </Typography>
-              <Typography variant="caption" sx={{ color: '#64748b' }}>
+              <Typography variant="caption" sx={{ color: '#94a3b8' }}>
                 Requieren reposición urgente
               </Typography>
             </CardContent>
@@ -364,7 +364,7 @@ export default function InventorySection({ currentUser }) {
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
-                  <SearchIcon sx={{ color: '#64748b' }} />
+                  <SearchIcon sx={{ color: '#94a3b8' }} />
                 </InputAdornment>
               ),
             }}
@@ -393,22 +393,22 @@ export default function InventorySection({ currentUser }) {
           </Box>
         ) : filteredInventory.length === 0 ? (
           <Box sx={{ p: 4, textAlign: 'center' }}>
-            <Typography variant="body1" sx={{ color: '#64748b' }}>
+            <Typography variant="body1" sx={{ color: '#94a3b8' }}>
               No se encontraron materiales que coincidan con los filtros.
             </Typography>
           </Box>
         ) : (
-          <TableContainer sx={{ borderRadius: 2, border: '1px solid #e2e8f0' }}>
+          <TableContainer sx={{ borderRadius: 2, border: '1px solid rgba(255, 255, 255, 0.08)' }}>
             <Table size="small">
               <TableHead sx={{ backgroundColor: 'rgba(56, 189, 248, 0.1)' }}>
                 <TableRow>
-                  <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>CÓDIGO SAP</TableCell>
-                  <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>MATERIAL / INSUMO</TableCell>
-                  <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>CATEGORÍA</TableCell>
-                  <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700 }}>STOCK ACTUAL</TableCell>
-                  <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700 }}>MÍNIMO</TableCell>
-                  <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700 }}>ESTADO</TableCell>
-                  <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700 }}>ACCIONES</TableCell>
+                  <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>CÓDIGO SAP</TableCell>
+                  <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>MATERIAL / INSUMO</TableCell>
+                  <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>CATEGORÍA</TableCell>
+                  <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700 }}>STOCK ACTUAL</TableCell>
+                  <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700 }}>MÍNIMO</TableCell>
+                  <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700 }}>ESTADO</TableCell>
+                  <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700 }}>ACCIONES</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -427,18 +427,18 @@ export default function InventorySection({ currentUser }) {
                             fontWeight: 700,
                             fontFamily: 'monospace',
                             backgroundColor: 'rgba(56, 189, 248, 0.1)',
-                            color: '#0284c7',
+                            color: '#38bdf8',
                             border: '1px solid rgba(56, 189, 248, 0.25)',
                           }}
                         />
                       </TableCell>
 
-                      <TableCell sx={{ fontWeight: 600, color: '#0f172a' }}>
+                      <TableCell sx={{ fontWeight: 600, color: '#f8fafc' }}>
                         {item.name}
                       </TableCell>
 
                       <TableCell>
-                        <Typography variant="body2" sx={{ color: '#64748b' }}>
+                        <Typography variant="body2" sx={{ color: '#94a3b8' }}>
                           {item.category || 'General'}
                         </Typography>
                       </TableCell>
@@ -446,7 +446,7 @@ export default function InventorySection({ currentUser }) {
                       <TableCell align="center">
                         <Box sx={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', minWidth: 100 }}>
                           <Typography variant="body2" sx={{ fontWeight: 800, color: isOut ? '#ef4444' : isLow ? '#f59e0b' : '#38bdf8' }}>
-                            {item.stock} <span style={{ fontSize: '0.75rem', color: '#64748b' }}>{item.unit}</span>
+                            {item.stock} <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{item.unit}</span>
                           </Typography>
                           <LinearProgress
                             variant="determinate"
@@ -456,7 +456,7 @@ export default function InventorySection({ currentUser }) {
                               height: 4,
                               borderRadius: 2,
                               mt: 0.5,
-                              backgroundcolor: '#0f172a',
+                              backgroundColor: 'rgba(255, 255, 255, 0.08)',
                               '& .MuiLinearProgress-bar': {
                                 backgroundColor: isOut ? '#ef4444' : isLow ? '#f59e0b' : '#10b981',
                               },
@@ -465,7 +465,7 @@ export default function InventorySection({ currentUser }) {
                         </Box>
                       </TableCell>
 
-                      <TableCell align="center" sx={{ color: '#64748b', fontSize: '0.85rem' }}>
+                      <TableCell align="center" sx={{ color: '#94a3b8', fontSize: '0.85rem' }}>
                         {item.min_stock} {item.unit}
                       </TableCell>
 
@@ -536,7 +536,7 @@ export default function InventorySection({ currentUser }) {
       {/* MODAL: REPONER / AJUSTAR STOCK              */}
       {/* ========================================== */}
       <Dialog open={openAdjustModal} onClose={() => setOpenAdjustModal(false)} maxWidth="sm" fullWidth>
-        <DialogTitle sx={{ fontWeight: 800, color: '#0f172a', pb: 1 }}>
+        <DialogTitle sx={{ fontWeight: 800, color: '#f8fafc', pb: 1 }}>
           Ajuste / Reposición de Inventario
         </DialogTitle>
         <DialogContent>
@@ -619,7 +619,7 @@ export default function InventorySection({ currentUser }) {
       {/* MODAL: NUEVO PRODUCTO                       */}
       {/* ========================================== */}
       <Dialog open={openNewItemModal} onClose={() => setOpenNewItemModal(false)} maxWidth="sm" fullWidth>
-        <DialogTitle sx={{ fontWeight: 800, color: '#0f172a', pb: 1 }}>
+        <DialogTitle sx={{ fontWeight: 800, color: '#f8fafc', pb: 1 }}>
           Alta de Nuevo Material al Catálogo
         </DialogTitle>
         <DialogContent>
@@ -707,34 +707,34 @@ export default function InventorySection({ currentUser }) {
       <Dialog open={openMovementsModal} onClose={() => setOpenMovementsModal(false)} maxWidth="lg" fullWidth>
         <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', pb: 1 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <HistoryEduIcon sx={{ color: '#0284c7' }} />
-            <Typography variant="h6" sx={{ fontWeight: 800, color: '#0f172a' }}>
+            <HistoryEduIcon sx={{ color: '#38bdf8' }} />
+            <Typography variant="h6" sx={{ fontWeight: 800, color: '#f8fafc' }}>
               Historial de Auditoría de Movimientos ({movements.length})
             </Typography>
           </Box>
-          <IconButton onClick={() => setOpenMovementsModal(false)} size="small" sx={{ color: '#64748b' }}>
+          <IconButton onClick={() => setOpenMovementsModal(false)} size="small" sx={{ color: '#94a3b8' }}>
             <CloseIcon />
           </IconButton>
         </DialogTitle>
         <DialogContent sx={{ p: 2 }}>
           {movements.length === 0 ? (
             <Box sx={{ p: 4, textAlign: 'center' }}>
-              <Typography variant="body2" sx={{ color: '#64748b' }}>
+              <Typography variant="body2" sx={{ color: '#94a3b8' }}>
                 No hay movimientos registrados en el sistema.
               </Typography>
             </Box>
           ) : (
-            <TableContainer sx={{ maxHeight: 500, borderRadius: 2, border: '1px solid #e2e8f0' }}>
+            <TableContainer sx={{ maxHeight: 500, borderRadius: 2, border: '1px solid rgba(255, 255, 255, 0.08)' }}>
               <Table size="small" stickyHeader>
-                <TableHead sx={{ backgroundcolor: '#0f172a' }}>
+                <TableHead sx={{ backgroundColor: '#0f172a' }}>
                   <TableRow>
-                    <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>FECHA / HORA</TableCell>
-                    <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>MATERIAL</TableCell>
-                    <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700 }}>TIPO</TableCell>
-                    <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700 }}>CANTIDAD</TableCell>
-                    <TableCell align="center" sx={{ color: '#0284c7', fontWeight: 700 }}>STOCK RESULTANTE</TableCell>
-                    <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>REFERENCIA</TableCell>
-                    <TableCell sx={{ color: '#0284c7', fontWeight: 700 }}>REGISTRADO POR</TableCell>
+                    <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>FECHA / HORA</TableCell>
+                    <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>MATERIAL</TableCell>
+                    <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700 }}>TIPO</TableCell>
+                    <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700 }}>CANTIDAD</TableCell>
+                    <TableCell align="center" sx={{ color: '#38bdf8', fontWeight: 700 }}>STOCK RESULTANTE</TableCell>
+                    <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>REFERENCIA</TableCell>
+                    <TableCell sx={{ color: '#38bdf8', fontWeight: 700 }}>REGISTRADO POR</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -742,10 +742,10 @@ export default function InventorySection({ currentUser }) {
                     const isPositive = m.quantity > 0;
                     return (
                       <TableRow key={m.id} hover>
-                        <TableCell sx={{ color: '#64748b', fontSize: '0.8rem' }}>
+                        <TableCell sx={{ color: '#94a3b8', fontSize: '0.8rem' }}>
                           {m.created_at}
                         </TableCell>
-                        <TableCell sx={{ fontWeight: 600, color: '#0f172a' }}>
+                        <TableCell sx={{ fontWeight: 600, color: '#f8fafc' }}>
                           {m.item_name} <span style={{ color: '#64748b', fontSize: '0.75rem' }}>({m.item_code})</span>
                         </TableCell>
                         <TableCell align="center">
@@ -760,13 +760,13 @@ export default function InventorySection({ currentUser }) {
                         <TableCell align="center" sx={{ fontWeight: 800, color: isPositive ? '#10b981' : '#ef4444' }}>
                           {isPositive ? `+${m.quantity}` : m.quantity}
                         </TableCell>
-                        <TableCell align="center" sx={{ color: '#0f172a', fontWeight: 600 }}>
+                        <TableCell align="center" sx={{ color: '#f8fafc', fontWeight: 600 }}>
                           {m.new_stock}
                         </TableCell>
-                        <TableCell sx={{ color: '#334155' }}>
+                        <TableCell sx={{ color: '#cbd5e1' }}>
                           {m.reference || '-'}
                         </TableCell>
-                        <TableCell sx={{ color: '#64748b', fontSize: '0.85rem' }}>
+                        <TableCell sx={{ color: '#94a3b8', fontSize: '0.85rem' }}>
                           {m.created_by || '-'}
                         </TableCell>
                       </TableRow>

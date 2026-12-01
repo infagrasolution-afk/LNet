@@ -96,23 +96,23 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
       {/* Top Banner Subtitle */}
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 }}>
         <Box>
-          <Typography variant="h5" sx={{ fontWeight: 800, color: '#0f172a', letterSpacing: '-0.3px' }}>
+          <Typography variant="h5" sx={{ fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.3px' }}>
             Panel de Operaciones LNet
           </Typography>
-          <Typography variant="body2" sx={{ color: '#64748b' }}>
+          <Typography variant="body2" sx={{ color: '#94a3b8' }}>
             Control en tiempo real de actividades, telecomunicaciones, GPS e inventario centralizado
           </Typography>
         </Box>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
           <Chip
-            icon={<CheckCircleIcon sx={{ fontSize: 15, color: '#10b981 !important' }} />}
+            icon={<CheckCircleIcon sx={{ fontSize: 15, color: '#34d399 !important' }} />}
             label="En línea"
             size="small"
             sx={{
-              backgroundColor: '#ecfdf5',
-              color: '#047857',
-              border: '1px solid #a7f3d0',
+              backgroundColor: 'rgba(16, 185, 129, 0.16)',
+              color: '#34d399',
+              border: '1px solid rgba(52, 211, 153, 0.35)',
               fontWeight: 700,
               px: 0.5,
             }}
@@ -122,10 +122,10 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
               size="small"
               onClick={loadData}
               sx={{
-                color: '#0284c7',
-                backgroundcolor: '#0369a1',
-                border: '1px solid #bae6fd',
-                '&:hover': { backgroundColor: '#bae6fd' },
+                color: '#38bdf8',
+                backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                border: '1px solid rgba(56, 189, 248, 0.25)',
+                '&:hover': { backgroundColor: 'rgba(56, 189, 248, 0.2)' },
               }}
             >
               <RefreshIcon sx={{ fontSize: 18 }} />
@@ -231,46 +231,46 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
               sx={{
                 p: 3,
                 borderRadius: 4,
-                backgroundcolor: '#0f172a',
-                border: '1px solid #e2e8f0',
+                backgroundColor: 'rgba(15, 23, 42, 0.65)',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
               }}
             >
-              <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#0f172a', mb: 2 }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#f8fafc', mb: 2 }}>
                 Resumen Rápido de Solicitudes
               </Typography>
 
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {/* Solicitudes */}
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 1.5, borderRadius: 2, backgroundcolor: '#0f172a' }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 1.5, borderRadius: 2, backgroundColor: 'rgba(255, 255, 255, 0.03)' }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                    <Box sx={{ p: 1, borderRadius: 2, backgroundColor: 'rgba(56, 189, 248, 0.15)', color: '#0284c7' }}>
+                    <Box sx={{ p: 1, borderRadius: 2, backgroundColor: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8' }}>
                       <AssignmentIcon sx={{ fontSize: 20 }} />
                     </Box>
                     <Box>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#0f172a' }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#f8fafc' }}>
                         Solicitudes Totales
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#64748b' }}>
+                      <Typography variant="caption" sx={{ color: '#94a3b8' }}>
                         Planillas registradas
                       </Typography>
                     </Box>
                   </Box>
-                  <Typography variant="h6" sx={{ fontWeight: 700, color: '#0284c7' }}>
+                  <Typography variant="h6" sx={{ fontWeight: 700, color: '#38bdf8' }}>
                     {totalRecords}
                   </Typography>
                 </Box>
 
                 {/* Metros Fibra */}
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 1.5, borderRadius: 2, backgroundcolor: '#0f172a' }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 1.5, borderRadius: 2, backgroundColor: 'rgba(255, 255, 255, 0.03)' }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                     <Box sx={{ p: 1, borderRadius: 2, backgroundColor: 'rgba(16, 185, 129, 0.15)', color: '#10b981' }}>
                       <WifiTetheringIcon sx={{ fontSize: 20 }} />
                     </Box>
                     <Box>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#0f172a' }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#f8fafc' }}>
                         Metros de Fibra
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#64748b' }}>
+                      <Typography variant="caption" sx={{ color: '#94a3b8' }}>
                         Desplegados en campo
                       </Typography>
                     </Box>
@@ -281,16 +281,16 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
                 </Box>
 
                 {/* Actividades */}
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 1.5, borderRadius: 2, backgroundcolor: '#0f172a' }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 1.5, borderRadius: 2, backgroundColor: 'rgba(255, 255, 255, 0.03)' }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                     <Box sx={{ p: 1, borderRadius: 2, backgroundColor: 'rgba(129, 140, 248, 0.15)', color: '#818cf8' }}>
                       <CheckCircleIcon sx={{ fontSize: 20 }} />
                     </Box>
                     <Box>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#0f172a' }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#f8fafc' }}>
                         Actividades Realizadas
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#64748b' }}>
+                      <Typography variant="caption" sx={{ color: '#94a3b8' }}>
                         Items ejecutados
                       </Typography>
                     </Box>
@@ -308,14 +308,14 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
                 sx={{
                   p: 2.5,
                   borderRadius: 4,
-                  backgroundcolor: '#0f172a',
+                  backgroundColor: 'rgba(15, 23, 42, 0.65)',
                   border: '1px solid rgba(56, 189, 248, 0.2)',
                 }}
               >
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <InventoryIcon sx={{ color: '#0284c7', fontSize: 20 }} />
-                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#0f172a' }}>
+                    <InventoryIcon sx={{ color: '#38bdf8', fontSize: 20 }} />
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#f8fafc' }}>
                       Inventario Central
                     </Typography>
                   </Box>
@@ -332,10 +332,10 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
 
                 <Box sx={{ display: 'flex', gap: 1.5, mb: 2 }}>
                   <Box sx={{ flex: 1, p: 1.5, borderRadius: 2, backgroundColor: 'rgba(56, 189, 248, 0.08)', border: '1px solid rgba(56, 189, 248, 0.2)' }}>
-                    <Typography variant="caption" sx={{ color: '#64748b', display: 'block' }}>
+                    <Typography variant="caption" sx={{ color: '#94a3b8', display: 'block' }}>
                       Catálogo
                     </Typography>
-                    <Typography variant="h6" sx={{ fontWeight: 800, color: '#0284c7' }}>
+                    <Typography variant="h6" sx={{ fontWeight: 800, color: '#38bdf8' }}>
                       {inventory.length} <span style={{ fontSize: '0.75rem' }}>items</span>
                     </Typography>
                   </Box>
@@ -362,8 +362,8 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
               sx={{
                 p: { xs: 2.5, sm: 3.5 },
                 borderRadius: 4,
-                backgroundColor: '#ffffff',
-                border: '1px solid #e2e8f0',
+                backgroundColor: '#101726',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
                 boxShadow: '0 20px 40px rgba(0, 0, 0, 0.5)',
                 position: 'relative',
                 overflow: 'hidden',
@@ -371,12 +371,12 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
             >
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3, flexWrap: 'wrap', gap: 2 }}>
                 <Box>
-                  <Typography variant="caption" sx={{ color: '#64748b', textTransform: 'uppercase', letterSpacing: 1 }}>
+                  <Typography variant="caption" sx={{ color: '#94a3b8', textTransform: 'uppercase', letterSpacing: 1 }}>
                     Volumen Total de Despliegue de Red
                   </Typography>
                   <Typography variant="h4" sx={{ fontWeight: 800, color: '#ffffff', mt: 0.5 }}>
                     {totalFiberMeters.toLocaleString()}{' '}
-                    <Typography component="span" variant="h6" sx={{ color: '#0284c7', fontWeight: 600 }}>
+                    <Typography component="span" variant="h6" sx={{ color: '#38bdf8', fontWeight: 600 }}>
                       Mts de Fibra
                     </Typography>
                   </Typography>
@@ -387,7 +387,7 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
                   label="100% Eficiencia Operativa"
                   sx={{
                     backgroundColor: 'rgba(56, 189, 248, 0.12)',
-                    color: '#0284c7',
+                    color: '#38bdf8',
                     border: '1px solid rgba(56, 189, 248, 0.3)',
                     fontWeight: 600,
                   }}
@@ -395,19 +395,19 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
               </Box>
 
               {/* Material Bars / Analytics Breakdown */}
-              <Typography variant="subtitle2" sx={{ color: '#334155', fontWeight: 600, mb: 2 }}>
+              <Typography variant="subtitle2" sx={{ color: '#cbd5e1', fontWeight: 600, mb: 2 }}>
                 Distribución de Materiales Principales Instalados:
               </Typography>
 
               <Grid container spacing={2.5}>
                 {/* Fiber Meter Bar */}
                 <Grid item xs={12} sm={6}>
-                  <Box sx={{ p: 2, borderRadius: 3, backgroundcolor: '#0f172a', border: '1px solid #e2e8f0' }}>
+                  <Box sx={{ p: 2, borderRadius: 3, backgroundColor: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                      <Typography variant="body2" sx={{ color: '#64748b' }}>
+                      <Typography variant="body2" sx={{ color: '#94a3b8' }}>
                         Fibra Óptica (Tendido)
                       </Typography>
-                      <Typography variant="body2" sx={{ fontWeight: 700, color: '#0284c7' }}>
+                      <Typography variant="body2" sx={{ fontWeight: 700, color: '#38bdf8' }}>
                         {totalFiberMeters} Mts
                       </Typography>
                     </Box>
@@ -417,7 +417,7 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
                       sx={{
                         height: 8,
                         borderRadius: 4,
-                        backgroundcolor: '#0f172a',
+                        backgroundColor: 'rgba(255, 255, 255, 0.08)',
                         '& .MuiLinearProgress-bar': {
                           background: 'linear-gradient(90deg, #0284c7 0%, #38bdf8 100%)',
                         },
@@ -428,9 +428,9 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
 
                 {/* Rosetas Opticas */}
                 <Grid item xs={12} sm={6}>
-                  <Box sx={{ p: 2, borderRadius: 3, backgroundcolor: '#0f172a', border: '1px solid #e2e8f0' }}>
+                  <Box sx={{ p: 2, borderRadius: 3, backgroundColor: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                      <Typography variant="body2" sx={{ color: '#64748b' }}>
+                      <Typography variant="body2" sx={{ color: '#94a3b8' }}>
                         Rosetas Ópticas FTTX
                       </Typography>
                       <Typography variant="body2" sx={{ fontWeight: 700, color: '#10b981' }}>
@@ -443,7 +443,7 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
                       sx={{
                         height: 8,
                         borderRadius: 4,
-                        backgroundcolor: '#0f172a',
+                        backgroundColor: 'rgba(255, 255, 255, 0.08)',
                         '& .MuiLinearProgress-bar': {
                           background: 'linear-gradient(90deg, #059669 0%, #10b981 100%)',
                         },
@@ -454,9 +454,9 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
 
                 {/* Conectores Mecanicos */}
                 <Grid item xs={12} sm={6}>
-                  <Box sx={{ p: 2, borderRadius: 3, backgroundcolor: '#0f172a', border: '1px solid #e2e8f0' }}>
+                  <Box sx={{ p: 2, borderRadius: 3, backgroundColor: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                      <Typography variant="body2" sx={{ color: '#64748b' }}>
+                      <Typography variant="body2" sx={{ color: '#94a3b8' }}>
                         Conectores SC-APC
                       </Typography>
                       <Typography variant="body2" sx={{ fontWeight: 700, color: '#f59e0b' }}>
@@ -469,7 +469,7 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
                       sx={{
                         height: 8,
                         borderRadius: 4,
-                        backgroundcolor: '#0f172a',
+                        backgroundColor: 'rgba(255, 255, 255, 0.08)',
                         '& .MuiLinearProgress-bar': {
                           background: 'linear-gradient(90deg, #d97706 0%, #f59e0b 100%)',
                         },
@@ -480,9 +480,9 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
 
                 {/* Equipos ONT */}
                 <Grid item xs={12} sm={6}>
-                  <Box sx={{ p: 2, borderRadius: 3, backgroundcolor: '#0f172a', border: '1px solid #e2e8f0' }}>
+                  <Box sx={{ p: 2, borderRadius: 3, backgroundColor: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                      <Typography variant="body2" sx={{ color: '#64748b' }}>
+                      <Typography variant="body2" sx={{ color: '#94a3b8' }}>
                         Equipos ONT Instalados
                       </Typography>
                       <Typography variant="body2" sx={{ fontWeight: 700, color: '#818cf8' }}>
@@ -495,7 +495,7 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
                       sx={{
                         height: 8,
                         borderRadius: 4,
-                        backgroundcolor: '#0f172a',
+                        backgroundColor: 'rgba(255, 255, 255, 0.08)',
                         '& .MuiLinearProgress-bar': {
                           background: 'linear-gradient(90deg, #6366f1 0%, #818cf8 100%)',
                         },
@@ -511,12 +511,12 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
               sx={{
                 p: { xs: 2.5, sm: 3 },
                 borderRadius: 4,
-                backgroundcolor: '#0f172a',
-                border: '1px solid #e2e8f0',
+                backgroundColor: 'rgba(15, 23, 42, 0.65)',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
               }}
             >
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2.5 }}>
-                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#0f172a' }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#f8fafc' }}>
                   Últimas Solicitudes Registradas
                 </Typography>
                 <Button
@@ -524,7 +524,7 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
                   variant="text"
                   endIcon={<ArrowForwardIosIcon sx={{ fontSize: 12 }} />}
                   onClick={() => onNavigate('history')}
-                  sx={{ color: '#0284c7', fontWeight: 600, fontSize: '0.8rem' }}
+                  sx={{ color: '#38bdf8', fontWeight: 600, fontSize: '0.8rem' }}
                 >
                   Ver Historial Completo
                 </Button>
@@ -532,7 +532,7 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
 
               {recentRecords.length === 0 ? (
                 <Box sx={{ p: 4, textAlign: 'center' }}>
-                  <Typography variant="body2" sx={{ color: '#64748b' }}>
+                  <Typography variant="body2" sx={{ color: '#94a3b8' }}>
                     No hay solicitudes registradas aún. Haga clic en <strong>+ Cargar Planilla</strong> para comenzar.
                   </Typography>
                 </Box>
@@ -547,7 +547,7 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
                           p: 2,
                           borderRadius: 2.5,
                           backgroundColor: 'rgba(7, 11, 20, 0.5)',
-                          border: '1px solid #e2e8f0',
+                          border: '1px solid rgba(255, 255, 255, 0.05)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
@@ -566,16 +566,16 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
                             size="small"
                             sx={{
                               backgroundColor: 'rgba(56, 189, 248, 0.12)',
-                              color: '#0284c7',
+                              color: '#38bdf8',
                               fontWeight: 700,
                               fontFamily: 'monospace',
                             }}
                           />
                           <Box>
-                            <Typography variant="body2" sx={{ fontWeight: 600, color: '#0f172a' }}>
+                            <Typography variant="body2" sx={{ fontWeight: 600, color: '#f8fafc' }}>
                               {rec.client_name}
                             </Typography>
-                            <Typography variant="caption" sx={{ color: '#64748b' }}>
+                            <Typography variant="caption" sx={{ color: '#94a3b8' }}>
                               Técnico: {rec.created_by} • {rec.created_at} • {acts.length} actividades
                             </Typography>
                           </Box>
@@ -608,7 +608,7 @@ export default function DashboardOverview({ currentUser, onNavigate }) {
                             <IconButton
                               size="small"
                               onClick={() => openRecordPdf(rec.id, false)}
-                              sx={{ color: '#0284c7', border: '1px solid rgba(56, 189, 248, 0.2)' }}
+                              sx={{ color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.2)' }}
                             >
                               <PictureAsPdfIcon sx={{ fontSize: 16 }} />
                             </IconButton>

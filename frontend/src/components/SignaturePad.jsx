@@ -109,7 +109,7 @@ export default function SignaturePad({ onSignatureChange, initialSignature = nul
   return (
     <Box sx={{ width: '100%' }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-        <Typography variant="subtitle2" sx={{ color: '#0284c7', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 0.8 }}>
+        <Typography variant="subtitle2" sx={{ color: '#38bdf8', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 0.8 }}>
           <DrawIcon sx={{ fontSize: 18 }} /> Firma de Conformidad del Cliente / Técnico
         </Typography>
 
@@ -131,7 +131,7 @@ export default function SignaturePad({ onSignatureChange, initialSignature = nul
         variant="outlined"
         sx={{
           position: 'relative',
-          backgroundcolor: '#0f172a',
+          backgroundColor: 'rgba(15, 23, 42, 0.7)',
           borderColor: hasDrawn ? 'rgba(56, 189, 248, 0.4)' : 'rgba(255, 255, 255, 0.12)',
           borderRadius: 2,
           overflow: 'hidden',
@@ -167,7 +167,7 @@ export default function SignaturePad({ onSignatureChange, initialSignature = nul
               opacity: 0.45,
             }}
           >
-            <Typography variant="caption" sx={{ color: '#64748b', display: 'block' }}>
+            <Typography variant="caption" sx={{ color: '#94a3b8', display: 'block' }}>
               ✍️ Firme aquí con el dedo, lápiz o mouse
             </Typography>
           </Box>
